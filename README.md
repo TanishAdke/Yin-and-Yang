@@ -1,21 +1,41 @@
-Competition winning Portfolio concept made using Yin and Yang Philosophy.
-Concept:
-  The concept of Yin and Yang refers to:
-  "In light, there's darkness, and in dark there's lightness"
-This concept was utilized by me and a friend of mine in an national level event held at my college.
+# Yin and Yang
 
-The concept and its implementation in an portfolio:
-Taking a web stack into mind, we get 3 major sides such as FrontEnd Development, BackEnd development and FullStack development, which can be categorized into:
-Yin - Frontend Development, to learn the frontend, you must be a little bit knowledgeable about backend structure.
-Yang - Backend Development, to learn the backend, you must be a little bit knowledgeable about frontend structure.
-Yin and Yang - FullStack development, the utilization of both Yin and Yang is important, as such you get a complete structure.
+A competition-winning interactive portfolio concept built around the philosophy of **Yin and Yang** — *"In light, there's darkness, and in dark, there's lightness"* — created with a teammate for a national-level college event.
 
-Aside from the concept, the website was made using:
-NextJS
-TypeScript
+![Next.js](https://img.shields.io/badge/Next.js-App%20Router-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-styling-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![License](https://img.shields.io/badge/license-MIT-2ea043?style=flat-square)
 
-Framework used for animation: framer-motion
-The skillset used for this project is completely random, im not smart enough to know all of that with such proficiency lmfao
-anyhow, pretty cool project.
+**Live Demo:** [zenith-ta.vercel.app](https://zenith-ta.vercel.app/)
 
-PS: this project is being consistently updated to cater more towards my current skillset.
+---
+
+## Concept
+
+Mapping Yin & Yang directly onto web engineering:
+
+- **Yin (Frontend):** Crafting visual interfaces while understanding the backend structures that power them.
+- **Yang (Backend):** Building data and server logic while keeping frontend ergonomics in mind.
+- **Yin & Yang (Full-Stack):** Balancing both halves into a cohesive, complete system.
+
+## Tech Stack
+
+- **Next.js** & **React**
+- **TypeScript**
+- **Tailwind CSS**
+- **Framer Motion** (animations & transitions)
+- Deployed on **Vercel**
+
+## Running Locally
+
+```bash
+npm install
+npm run dev
+```
+
+Available scripts: `dev`, `build`, `start`, `lint`.
+
+## License
+
+Licensed under the [MIT License](LICENSE).
