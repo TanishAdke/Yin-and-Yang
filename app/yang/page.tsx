@@ -37,7 +37,7 @@ export default function YangPage() {
   };
 
   return (
-    <main className="relative min-h-screen w-full bg-black text-white overflow-hidden flex items-center justify-center pb-24 md:pb-0">
+    <main className="relative min-h-[100dvh] w-full bg-black text-white overflow-x-hidden flex items-center justify-center py-12 pb-28 md:py-0 md:pb-0">
       
       <motion.div 
         initial={{ opacity: 0 }} 
@@ -77,18 +77,18 @@ export default function YangPage() {
       <motion.div 
         animate={{ opacity: isExiting ? 0 : 1 }}
         transition={{ duration: 0.2 }}
-        className="max-w-6xl w-full px-10 grid grid-cols-1 md:grid-cols-2 gap-10 items-center z-10"
+        className="max-w-6xl w-full px-6 sm:px-10 grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-10 items-center z-10"
       >
-        <div className="flex justify-center">
+        <div className="flex justify-center order-2 md:order-1">
           <YinYangButton onClick={handleTransition} text="Yin and Yang" activePage="yang" />
         </div>
 
-        <div>
+        <div className="order-1 md:order-2">
           <motion.h1 
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: cinematicEase, delay: 0.12 }} 
-            className="text-7xl font-black uppercase mb-4"
+            className="text-5xl sm:text-6xl lg:text-7xl font-black uppercase mb-3 leading-[0.95]"
           >
             Tanish Adke
           </motion.h1>
@@ -97,7 +97,7 @@ export default function YangPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 0.5 }}
             transition={{ duration: 0.8, ease: cinematicEase, delay: 0.2 }}
-            className="text-xl tracking-[0.3em] uppercase mb-12"
+            className="text-xs sm:text-sm tracking-[0.18em] sm:tracking-[0.25em] uppercase mb-10 md:mb-12"
           >
             B.Tech AI &amp; DS &apos;27 • AI &amp; Systems
           </motion.p>
