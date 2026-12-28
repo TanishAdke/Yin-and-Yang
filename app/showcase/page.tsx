@@ -101,24 +101,37 @@ export default function ShowcasePage() {
     if (!container) return;
 
     let targetScroll = container.scrollLeft;
+    let currentScroll = container.scrollLeft;
     let animationFrameId: number | null = null;
+    let lastTime = 0;
 
-    const smoothScroll = () => {
-      container.scrollLeft += (targetScroll - container.scrollLeft) * 0.14;
-      if (Math.abs(targetScroll - container.scrollLeft) > 0.5) {
+    // Frame-rate-independent exponential glide (consistent on 60/120/144Hz displays)
+    const smoothScroll = (now: number) => {
+      if (lastTime === 0) lastTime = now;
+      const dt = Math.min(now - lastTime, 50);
+      lastTime = now;
+
+      const factor = 1 - Math.pow(1 - 0.075, dt / 16.667);
+      currentScroll += (targetScroll - currentScroll) * factor;
+      container.scrollLeft = currentScroll;
+
+      if (Math.abs(targetScroll - currentScroll) > 0.4) {
         animationFrameId = requestAnimationFrame(smoothScroll);
       } else {
         container.scrollLeft = targetScroll;
+        currentScroll = targetScroll;
+        lastTime = 0;
         animationFrameId = null;
       }
     };
 
     const handleWheel = (e: WheelEvent) => {
       e.preventDefault();
-      targetScroll += e.deltaY * 1.4;
+      targetScroll += e.deltaY * 1.45;
       const maxScroll = container.scrollWidth - container.clientWidth;
       targetScroll = Math.max(0, Math.min(targetScroll, maxScroll));
       if (animationFrameId === null) {
+        lastTime = 0;
         animationFrameId = requestAnimationFrame(smoothScroll);
       }
     };
@@ -133,7 +146,7 @@ export default function ShowcasePage() {
   const handleReturn = () => {
     playClick();
     setIsExiting(true);
-    setTimeout(() => router.push("/fullstack"), 420);
+    setTimeout(() => router.push("/fullstack"), 620);
   };
 
   return (
@@ -148,7 +161,7 @@ export default function ShowcasePage() {
           <motion.div
             initial={{ width: 0 }}
             animate={{ width: "100vw" }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.62, ease: [0.16, 1, 0.3, 1] }}
             className="fixed inset-0 z-[100] bg-black pointer-events-none"
           />
         )}
@@ -204,9 +217,9 @@ export default function ShowcasePage() {
               initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{
-                duration: 0.4,
-                delay: 0.1 + idx * 0.05,
-                ease: "easeOut",
+                duration: 0.72,
+                delay: 0.15 + idx * 0.08,
+                ease: [0.16, 1, 0.3, 1],
               }}
               className="shrink-0"
             >

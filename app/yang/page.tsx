@@ -33,7 +33,7 @@ export default function YangPage() {
     setIsExiting(true);
     setTimeout(() => {
       router.push("/fullstack");
-    }, 500);
+    }, 680);
   };
 
   return (
@@ -42,7 +42,7 @@ export default function YangPage() {
       <motion.div 
         initial={{ opacity: 0 }} 
         animate={{ opacity: 1 }} 
-        transition={{ duration: 0.5, ease: cinematicEase }}
+        transition={{ duration: 0.85, ease: cinematicEase }}
         className="absolute inset-0 pointer-events-none z-0"
       >
         <BackgroundEffects />
@@ -59,13 +59,13 @@ export default function YangPage() {
             <motion.div
               initial={{ width: 0 }}
               animate={{ width: "50vw" }}
-              transition={{ duration: 0.45, ease: cinematicEase, delay: 0.05 }}
+              transition={{ duration: 0.68, ease: cinematicEase, delay: 0.06 }}
               className="absolute left-0 top-0 h-full bg-white border-r border-zinc-100"
             />
             <motion.div
               initial={{ x: "-25vw" }}
               animate={{ x: 0 }}
-              transition={{ duration: 0.45, ease: cinematicEase, delay: 0.05 }}
+              transition={{ duration: 0.68, ease: cinematicEase, delay: 0.06 }}
               className="relative z-10 bg-white rounded-full p-2 shadow-2xl pointer-events-none"
             >
               <YinYangButton activePage="both" />
@@ -87,7 +87,7 @@ export default function YangPage() {
           <motion.h1 
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: cinematicEase, delay: 0.15 }} 
+            transition={{ duration: 0.8, ease: cinematicEase, delay: 0.12 }} 
             className="text-7xl font-black uppercase mb-4"
           >
             Tanish Adke
@@ -96,7 +96,7 @@ export default function YangPage() {
           <motion.p 
             initial={{ opacity: 0 }}
             animate={{ opacity: 0.5 }}
-            transition={{ duration: 0.5, ease: cinematicEase, delay: 0.2 }}
+            transition={{ duration: 0.8, ease: cinematicEase, delay: 0.2 }}
             className="text-xl tracking-[0.3em] uppercase mb-12"
           >
             B.Tech AI &amp; DS &apos;27 • AI &amp; Systems
@@ -108,7 +108,7 @@ export default function YangPage() {
                 key={skill.name} 
                 initial={{ opacity: 0, x: 20 }} 
                 animate={{ opacity: 1, x: 0 }} 
-                transition={{ duration: 0.45, ease: cinematicEase, delay: 0.25 + (i * 0.05) }} 
+                transition={{ duration: 0.7, ease: cinematicEase, delay: 0.24 + (i * 0.07) }} 
                 onMouseEnter={playHover} // 3. Attached the hover sound to the skill wrapper
               >
                 {/* INVERTED MAGNET: Stretches to pure white on hover */}
@@ -121,7 +121,7 @@ export default function YangPage() {
                     <motion.div 
                       initial={{ width: 0 }}
                       animate={{ width: `${skill.level}%` }}
-                      transition={{ duration: 0.65, ease: cinematicEase, delay: 0.3 + (i * 0.05) }} 
+                      transition={{ duration: 1.0, ease: cinematicEase, delay: 0.3 + (i * 0.07) }} 
                       className="h-full bg-zinc-700 group-hover:bg-white transition-colors duration-300" 
                     />
                   </div>

@@ -23,9 +23,9 @@ export default function CursorTrail() {
     const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
 
-    const NORMAL_MS = 200;
-    const SPEED_MS = 420;
-    const SPEED_THRESHOLD = 35;
+    const NORMAL_MS = 280;
+    const SPEED_MS = 520;
+    const SPEED_THRESHOLD = 30;
 
     let points: TrailPoint[] = [];
     let rafId: number | null = null;
@@ -58,36 +58,44 @@ export default function CursorTrail() {
       }
       points.length = writeIdx;
 
-      if (points.length > 1) {
+      if (points.length > 2) {
         ctx.lineCap = "round";
-        for (let i = 1; i < points.length; i++) {
+        ctx.lineJoin = "round";
+        for (let i = 1; i < points.length - 1; i++) {
           const p0 = points[i - 1];
           const p1 = points[i];
-          const life = p1.speed > SPEED_THRESHOLD ? SPEED_MS : NORMAL_MS;
-          const opacity = 1 - (now - p1.t) / life;
-          if (opacity <= 0) continue;
+          const p2 = points[i + 1];
+          const mx1 = (p0.x + p1.x) * 0.5;
+          const my1 = (p0.y + p1.y) * 0.5;
+          const mx2 = (p1.x + p2.x) * 0.5;
+          const my2 = (p1.y + p2.y) * 0.5;
 
-          // Fake soft glow with a wider faint stroke instead of CPU-heavy ctx.shadowBlur
+          const life = p1.speed > SPEED_THRESHOLD ? SPEED_MS : NORMAL_MS;
+          const opacity = Math.max(0, 1 - (now - p1.t) / life);
+          const eased = opacity * opacity;
+          if (eased <= 0.01) continue;
+
+          // Smooth quadratic curve + faint glow stroke (no CPU-heavy shadowBlur)
           if (p1.speed > SPEED_THRESHOLD) {
             ctx.beginPath();
-            ctx.moveTo(p0.x, p0.y);
-            ctx.lineTo(p1.x, p1.y);
-            ctx.strokeStyle = `rgba(255, 255, 255, ${(opacity * 0.22).toFixed(3)})`;
-            ctx.lineWidth = 6 * opacity;
+            ctx.moveTo(mx1, my1);
+            ctx.quadraticCurveTo(p1.x, p1.y, mx2, my2);
+            ctx.strokeStyle = `rgba(255, 255, 255, ${(eased * 0.2).toFixed(3)})`;
+            ctx.lineWidth = 6 * eased;
             ctx.stroke();
 
             ctx.beginPath();
-            ctx.moveTo(p0.x, p0.y);
-            ctx.lineTo(p1.x, p1.y);
-            ctx.strokeStyle = `rgba(255, 255, 255, ${(opacity * 0.78).toFixed(3)})`;
-            ctx.lineWidth = 2.2 * opacity;
+            ctx.moveTo(mx1, my1);
+            ctx.quadraticCurveTo(p1.x, p1.y, mx2, my2);
+            ctx.strokeStyle = `rgba(255, 255, 255, ${(eased * 0.8).toFixed(3)})`;
+            ctx.lineWidth = 2.4 * eased;
             ctx.stroke();
           } else {
             ctx.beginPath();
-            ctx.moveTo(p0.x, p0.y);
-            ctx.lineTo(p1.x, p1.y);
-            ctx.strokeStyle = `rgba(255, 255, 255, ${(opacity * 0.42).toFixed(3)})`;
-            ctx.lineWidth = 1.2 * opacity;
+            ctx.moveTo(mx1, my1);
+            ctx.quadraticCurveTo(p1.x, p1.y, mx2, my2);
+            ctx.strokeStyle = `rgba(255, 255, 255, ${(eased * 0.45).toFixed(3)})`;
+            ctx.lineWidth = 1.4 * eased;
             ctx.stroke();
           }
         }

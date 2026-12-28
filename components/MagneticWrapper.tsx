@@ -8,7 +8,7 @@ interface MagneticWrapperProps {
   className?: string;
 }
 
-const SPRING_CONFIG = { damping: 16, stiffness: 320, mass: 0.45 };
+const SPRING_CONFIG = { damping: 20, stiffness: 200, mass: 0.65 };
 
 export default function MagneticWrapper({ children, className = "" }: MagneticWrapperProps) {
   const ref = useRef<HTMLDivElement>(null);

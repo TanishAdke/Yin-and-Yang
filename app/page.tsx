@@ -44,7 +44,7 @@ export default function YinPage() {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.45, ease: "easeInOut" }}
+              transition={{ duration: 0.68, ease: [0.22, 1, 0.36, 1] }}
               className="absolute inset-0 bg-black"
             />
 
@@ -53,7 +53,7 @@ export default function YinPage() {
               <div className="flex justify-center">
                 <motion.div
                   layoutId="yin-yang-transit"
-                  transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: 0.68, ease: [0.16, 1, 0.3, 1] }}
                   onLayoutAnimationComplete={() => router.push("/yang")}
                   className="rounded-full p-2"
                 >
@@ -105,7 +105,7 @@ export default function YinPage() {
                     <motion.div 
                       initial={{ width: 0 }}
                       animate={{ width: `${skill.level}%` }}
-                      transition={{ duration: 0.65, ease: "circOut" }}
+                      transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1], delay: 0.1 + i * 0.06 }}
                       className="h-full bg-zinc-700 group-hover:bg-black transition-colors duration-300" 
                     />
                   </div>

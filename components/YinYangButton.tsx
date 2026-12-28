@@ -82,7 +82,7 @@ export default function YinYangButton({ onClick, text, activePage }: YinYangButt
         animate={glitchControls} 
         whileHover={!isGlitching ? { rotate: hoverRotate, scale: 1.05 } : {}} 
         whileTap={!isGlitching ? { scale: 0.95 } : {}}
-        transition={{ type: "spring", stiffness: 150, damping: 15 }}
+        transition={{ type: "spring", stiffness: 120, damping: 18, mass: 0.9 }}
         className="relative z-10 w-40 h-40 rounded-full shadow-2xl cursor-pointer border border-zinc-500/30"
       >
         <svg viewBox="0 0 100 100" className="w-full h-full rounded-full">
