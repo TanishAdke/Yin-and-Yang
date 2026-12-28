@@ -15,10 +15,10 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-// Feel free to update this title to "Tanish Adke | Portfolio" when you are ready!
 export const metadata: Metadata = {
-  title: "Zenith Portfolio", 
-  description: "A showcase of my creative and programming projects, blending cinematic storytelling with interactive web experiences.",
+  title: "Tanish Adke | AI & Fullstack Portfolio",
+  description:
+    "B.Tech AI & Data Science '27 — Python, FastAPI, Hybrid RAG, React 19, Next.js, TypeScript, and creative video editing.",
 };
 
 export default function RootLayout({

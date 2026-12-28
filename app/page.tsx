@@ -13,7 +13,7 @@ const skills = [
   { name: "Adobe After Effects", level: 55 },
   { name: "Photoshop", level: 80 },
   { name: "Vegas Pro 16", level: 95 },
-  { name: "Sapphire/BCC/Universe", level: 85 },
+  { name: "Color Grading & 3D LUTs", level: 85 },
 ];
 
 export default function YinPage() {
@@ -77,7 +77,7 @@ export default function YinPage() {
           >
             Tanish Adke
           </motion.h1>
-          <p className="text-xl tracking-[0.3em] uppercase opacity-50 mb-12">Class of 2027 • Video Editing</p>
+          <p className="text-xl tracking-[0.3em] uppercase opacity-50 mb-12">B.Tech AI &amp; DS &apos;27 • Video Editing</p>
           
           <div className="space-y-6">
             {skills.map((skill, i) => (

@@ -31,21 +31,21 @@ export default function FullStackPage() {
 
   const skills = {
     editing: [
-     { name: "Fast Paced Editing", level: "70%"},
-     { name: "Cinematic Editing", level: "55%" },
-      { name: "Color Grading", level: "80%"},
+      { name: "Fast-Paced Editing", level: "70%" },
+      { name: "Cinematic Editing", level: "55%" },
+      { name: "Color Grading & LUTs", level: "80%" },
       { name: "Cinematography", level: "95%" },
     ],
     programming: [
-     { name: "UI/UX Design", level: "90%"},
-  { name: "Machine Learning", level: "85%" },
-  { name: "Object Oriented Programming", level: "80%" },
-  { name: "API Development", level: "70%" },
+      { name: "Hybrid RAG & LLMs", level: "85%" },
+      { name: "Next.js / TypeScript", level: "88%" },
+      { name: "FastAPI / PostgreSQL", level: "82%" },
+      { name: "Rust / C++ Systems", level: "75%" },
     ],
     integration: [
-      { name: "Creative Direction", level: "92%" },
-      { name: "UI/UX Design", level: "88%" },
-      { name: "Project Management", level: "85%" },
+      { name: "AI Product Engineering", level: "90%" },
+      { name: "UI/UX & Motion Design", level: "88%" },
+      { name: "Creative Direction", level: "85%" },
     ]
   };
 
@@ -170,7 +170,7 @@ export default function FullStackPage() {
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.5, delay: 0.5 }} className="absolute top-8 w-full flex justify-center pointer-events-none z-[60]">
         <div className="flex w-full max-w-[100vw] text-[10px] md:text-[12px] font-black tracking-[1.8em] uppercase">
           <div className="w-1/2 text-right pr-4 text-black mix-blend-difference">Tanish Adke</div>
-          <div className="w-1/2 text-left pl-4 text-white">Class of 2027</div>
+          <div className="w-1/2 text-left pl-4 text-white">AI &amp; DS &apos;27</div>
         </div>
       </motion.div>
       
