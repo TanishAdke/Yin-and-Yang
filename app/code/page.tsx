@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
 import CodeProject from "@/components/CodeProject";
 import YinYangButton from "@/components/YinYangButton";
+import MiniRagDemo from "@/components/MiniRagDemo";
 import { useNeonAudio } from "@/app/hooks/useNeonAudio";
 
 const CODE_PROJECTS = [
@@ -12,8 +13,12 @@ const CODE_PROJECTS = [
     id: "hybrid-rag-studio",
     title: "Hybrid RAG Studio",
     role: "Solo",
+    imageSrc: "/showcase/hybrid-rag-studio.png",
     description:
-      "Zero-Docker, local-first Hybrid RAG engine with from-scratch Okapi BM25 (EN + RU/Cyrillic tokenization & stopwords), local LSA dense search, Reciprocal Rank Fusion (RRF), stage-2 feature reranking, citation auditing, and an automated eval harness (Recall@3 1.000, MRR 1.000 on EN/RU corpora). Includes optional Docker Compose and 7/7 pytest CI.",
+      "Zero-Docker, local-first Hybrid RAG engine with from-scratch Okapi BM25 (EN + RU/Cyrillic tokenization), local LSA dense search, RRF fusion, stage-2 reranking, citation audit, and eval harness.",
+    problem: "Most RAG demos hide retrieval behind managed SDKs and require heavy Docker/API keys just to run.",
+    approach: "Built Okapi BM25, word+char n-gram LSA, Reciprocal Rank Fusion, and a stage-2 reranker from scratch with optional OpenAI/Gemini synthesis.",
+    result: "Recall@3 1.000 & MRR 1.000 on EN/RU corpora (0.89–1.45 ms local), optional Docker Compose, 7/7 pytest CI.",
     techStack: ["Python", "FastAPI", "BM25 + RRF", "LSA", "Docker", "pytest"],
     githubUrl: "https://github.com/TanishAdke/hybrid-rag-studio",
   },
@@ -21,8 +26,12 @@ const CODE_PROJECTS = [
     id: "victus-thermal-rs",
     title: "Victus Thermal Controller (Rust)",
     role: "Solo",
+    imageSrc: "/showcase/victus-thermal-rs.png",
     description:
-      "Low-level thermal controller for HP Victus (AMD SmartShift) laptops built with direct ADLX/RyzenAdj FFI and a native powrprof CPPC boost fallback. Cut GPU temps and improved sustained gaming performance from 99°C / 33 FPS to ~81°C / 60 FPS.",
+      "Low-level thermal controller for HP Victus (AMD SmartShift) laptops built with direct ADLX/RyzenAdj FFI and a native powrprof CPPC boost fallback.",
+    problem: "Heavy DX12 workloads thermal-throttled at 99°C hotspot and stuttered down to ~33 FPS.",
+    approach: "Rewrote the C# prototype in Rust using egui and direct ADLX/RyzenAdj FFI with EAC-safe Windows CPPC fallback.",
+    result: "Sustained gaming improved from 99°C / 33 FPS (30.30 ms) to ~81°C / 60 FPS (16.67 ms).",
     techStack: ["Rust", "egui", "Win32 FFI", "AMD ADLX", "RyzenAdj"],
     githubUrl: "https://github.com/TanishAdke/victus-thermal-rs",
   },
@@ -30,8 +39,12 @@ const CODE_PROJECTS = [
     id: "b2b-client-portal",
     title: "B2B Client Portal",
     role: "Solo",
+    imageSrc: "/showcase/b2b-client-portal.png",
     description:
       "Interactive RU/EN B2B buyer portal prototype tracking order processing status in real time with a client-side PDF 1.4 invoice generator and Vitest unit tests.",
+    problem: "Buyers needed transparent order status tracking and instant invoice downloads without a backend.",
+    approach: "Engineered a React 19 + TypeScript portal with live stage switching and zero-dependency client-side PDF 1.4 generation.",
+    result: "Deployed live on GitHub Pages with bilingual RU/EN UI and automated Vitest coverage.",
     techStack: ["React 19", "TypeScript", "Vite", "Tailwind CSS", "Vitest"],
     githubUrl: "https://github.com/TanishAdke/b2b-client-portal",
     liveUrl: "https://tanishadke.github.io/b2b-client-portal/",
@@ -40,8 +53,12 @@ const CODE_PROJECTS = [
     id: "lut-generator",
     title: "Cinematic 3D LUT Generator",
     role: "Solo",
+    imageSrc: "/showcase/lut-generator.png",
     description:
-      "Desktop color-grading pipeline that extracts dominant palettes from reference images using K-Means clustering in CIELAB space and exports .cube 3D LUTs with luminance-based split toning and smoothstep interpolation.",
+      "Desktop color-grading pipeline that extracts dominant palettes from reference images using K-Means clustering in CIELAB space and exports .cube 3D LUTs.",
+    problem: "Matching film color grades manually across editing timelines takes tedious trial and error.",
+    approach: "Applied cv2.kmeans in perceptual CIELAB space with luminance-based split toning and smoothstep interpolation.",
+    result: "Generates industry-standard 33³ .cube 3D LUTs with live preview; packaged as a standalone Windows app.",
     techStack: ["Python", "OpenCV", "NumPy", "scikit-learn", "CustomTkinter"],
     githubUrl: "https://github.com/TanishAdke/LUT-Generator",
   },
@@ -51,6 +68,9 @@ const CODE_PROJECTS = [
     role: "Solo",
     description:
       "Browser-based real-time MediaPipe hand-gesture controller that streams low-latency input events over WebSockets to a local Python server.",
+    problem: "Wanted real-time touchless input control without proprietary hardware sensors.",
+    approach: "Tracked hand landmarks in-browser via MediaPipe and streamed classified commands over WebSockets to Python.",
+    result: "Zero-hardware, low-latency browser-to-desktop control pipeline.",
     techStack: ["JavaScript", "MediaPipe", "WebSockets", "Python"],
     githubUrl: "https://github.com/TanishAdke/Gesture-Combat-Controller",
   },
@@ -59,7 +79,10 @@ const CODE_PROJECTS = [
     title: "Enterprise AI Knowledge Assistant",
     role: "Team · IRJMETS",
     description:
-      "Multi-tenant enterprise RAG knowledge assistant and peer-reviewed IRJMETS publication (Nov 2026). Owned PDF/DOCX/TXT parsing, multi-strategy chunking, Qdrant vector DB integration with client_id tenant isolation, and Docker Compose architecture.",
+      "Multi-tenant enterprise RAG knowledge assistant and peer-reviewed IRJMETS publication (Nov 2026).",
+    problem: "Standard LLMs hallucinate on private company docs and lack per-tenant data isolation.",
+    approach: "Owned PDF/DOCX/TXT ingestion, multi-strategy chunking, Qdrant vector DB with client_id filtering, and Docker Compose orchestration.",
+    result: "Co-authored peer-reviewed paper in IRJMETS (Vol. 8, Issue 102, Nov 2026).",
     techStack: ["Python", "FastAPI", "LangChain", "Qdrant", "PostgreSQL", "Docker"],
     githubUrl: "https://github.com/TanishAdke/Enterprise-AI-Knowledge-Assistant",
     paperUrl: "https://www.irjmets.com/paperdetail.php?paperId=1ca5318b34ad00e5728c359db5e0345c",
@@ -170,6 +193,8 @@ export default function CodePage() {
             [View all repositories on GitHub ↗]
           </a>
         </div>
+
+        <MiniRagDemo />
       </div>
     </main>
   );

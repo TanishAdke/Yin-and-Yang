@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNeonAudio } from "@/app/hooks/useNeonAudio";
 
@@ -10,6 +11,10 @@ interface CodeProjectProps {
   description: string;
   techStack: string[];
   role?: string;      // Optional attribution (e.g. "Solo", "Team · IRJMETS")
+  problem?: string;
+  approach?: string;
+  result?: string;
+  imageSrc?: string;
   githubUrl?: string; // Optional GitHub Link
   liveUrl?: string;   // Optional Deployment Link
   paperUrl?: string;  // Optional Research Paper Link
@@ -21,6 +26,10 @@ export default function CodeProject({
   description, 
   techStack, 
   role,
+  problem,
+  approach,
+  result,
+  imageSrc,
   githubUrl, 
   liveUrl,
   paperUrl
@@ -74,13 +83,50 @@ export default function CodeProject({
                 [SYSTEM] Execution successful...
               </div>
               
-              <div>
-                <h3 className="text-2xl font-black uppercase tracking-tighter text-white mb-2">
-                  {title}
-                </h3>
-                <p className="text-zinc-400 leading-relaxed max-w-2xl text-xs sm:text-sm font-sans">
-                  {description}
-                </p>
+              <div className={imageSrc ? "grid grid-cols-1 md:grid-cols-[1fr_14rem] gap-6 items-start" : ""}>
+                <div className="space-y-4">
+                  <h3 className="text-2xl font-black uppercase tracking-tighter text-white">
+                    {title}
+                  </h3>
+                  <p className="text-zinc-400 leading-relaxed max-w-2xl text-xs sm:text-sm font-sans">
+                    {description}
+                  </p>
+                  {(problem || approach || result) && (
+                    <dl className="space-y-1.5 text-xs font-sans border-l border-zinc-800 pl-3.5">
+                      {problem && (
+                        <div>
+                          <dt className="inline font-mono text-[10px] uppercase tracking-wider text-zinc-500 mr-2">Problem:</dt>
+                          <dd className="inline text-zinc-300">{problem}</dd>
+                        </div>
+                      )}
+                      {approach && (
+                        <div>
+                          <dt className="inline font-mono text-[10px] uppercase tracking-wider text-zinc-500 mr-2">Approach:</dt>
+                          <dd className="inline text-zinc-300">{approach}</dd>
+                        </div>
+                      )}
+                      {result && (
+                        <div>
+                          <dt className="inline font-mono text-[10px] uppercase tracking-wider text-emerald-400 mr-2">Result:</dt>
+                          <dd className="inline text-zinc-200">{result}</dd>
+                        </div>
+                      )}
+                    </dl>
+                  )}
+                </div>
+
+                {imageSrc && (
+                  <div className="relative w-full aspect-video rounded border border-zinc-800 overflow-hidden bg-zinc-950 shrink-0">
+                    <Image
+                      src={imageSrc}
+                      alt={`${title} preview`}
+                      fill
+                      sizes="(max-width: 768px) 90vw, 14rem"
+                      loading="lazy"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                )}
               </div>
 
               {/* Tech Stack Rendering */}
