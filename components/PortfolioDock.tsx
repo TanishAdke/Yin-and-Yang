@@ -24,28 +24,28 @@ export default function PortfolioDock() {
   };
 
   // Route-aware placement so the dock never collides with page titles or letterbox bars
-  let positionClass = "bottom-5 left-1/2 -translate-x-1/2";
+  let positionClass = "bottom-4 sm:bottom-5 left-1/2 -translate-x-1/2";
   if (pathname === "/showcase") {
     positionClass = "bottom-[6vh] translate-y-1/2 left-1/2 -translate-x-1/2";
   } else if (pathname === "/fullstack") {
-    positionClass = "bottom-[84px] left-1/2 -translate-x-1/2";
+    positionClass = "bottom-4 md:bottom-[84px] left-1/2 -translate-x-1/2";
   }
 
   const navClass = (active: boolean) =>
-    `px-2 py-1 transition-colors whitespace-nowrap ${
-      active ? "text-white" : "text-zinc-400 hover:text-white"
+    `px-1.5 sm:px-2 py-1 transition-colors whitespace-nowrap ${
+      active ? "text-white font-bold" : "text-zinc-400 hover:text-white"
     }`;
 
   return (
     <nav
       aria-label="Quick navigation and resume"
-      className={`fixed z-[80] ${positionClass} flex items-center gap-1 sm:gap-1.5 px-3 py-1.5 rounded-full bg-zinc-950/88 text-zinc-200 border border-white/15 backdrop-blur-md shadow-xl font-mono text-[10px] uppercase tracking-[0.16em] max-w-[96vw] overflow-x-auto no-scrollbar`}
+      className={`fixed z-[80] ${positionClass} flex items-center gap-0.5 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-zinc-950/90 text-zinc-200 border border-white/15 backdrop-blur-md shadow-xl font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.08em] sm:tracking-[0.16em]`}
     >
       <Link
         href="/"
         onMouseEnter={playHover}
         onClick={playClick}
-        className={navClass(pathname === "/")}
+        className={`${navClass(pathname === "/")} hidden sm:inline-block`}
       >
         Home
       </Link>
@@ -75,9 +75,9 @@ export default function PortfolioDock() {
         onMouseEnter={playHover}
         onClick={playClick}
         title="Download English Resume (PDF)"
-        className="px-2 py-1 text-emerald-400 hover:text-emerald-300 transition-colors whitespace-nowrap"
+        className="px-1.5 sm:px-2 py-1 text-emerald-400 hover:text-emerald-300 transition-colors whitespace-nowrap"
       >
-        CV&nbsp;EN
+        CV
       </a>
       <a
         href="/resume/Tanish_Adke_Resume_RU.pdf"
@@ -86,7 +86,7 @@ export default function PortfolioDock() {
         onMouseEnter={playHover}
         onClick={playClick}
         title="Download Russian Resume (PDF)"
-        className="px-1.5 py-1 text-emerald-400/80 hover:text-emerald-300 transition-colors whitespace-nowrap"
+        className="px-1 sm:px-1.5 py-1 text-emerald-400/80 hover:text-emerald-300 transition-colors whitespace-nowrap"
       >
         RU
       </a>
@@ -99,7 +99,7 @@ export default function PortfolioDock() {
         rel="noopener noreferrer"
         onMouseEnter={playHover}
         onClick={playClick}
-        className="px-1.5 py-1 text-zinc-400 hover:text-white transition-colors whitespace-nowrap"
+        className="px-1.5 py-1 text-zinc-400 hover:text-white transition-colors whitespace-nowrap hidden sm:inline-block"
       >
         GH
       </a>
@@ -118,7 +118,7 @@ export default function PortfolioDock() {
         onMouseEnter={playHover}
         onClick={handleCopyEmail}
         title={`Copy ${EMAIL}`}
-        className="px-2 py-1 text-zinc-400 hover:text-white transition-colors whitespace-nowrap cursor-pointer"
+        className="px-1.5 sm:px-2 py-1 text-zinc-400 hover:text-white transition-colors whitespace-nowrap cursor-pointer"
       >
         {copied ? "Copied!" : "Email"}
       </button>
