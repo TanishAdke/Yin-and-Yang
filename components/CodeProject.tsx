@@ -9,8 +9,10 @@ interface CodeProjectProps {
   title: string;
   description: string;
   techStack: string[];
+  role?: string;      // Optional attribution (e.g. "Solo", "Team · IRJMETS")
   githubUrl?: string; // Optional GitHub Link
   liveUrl?: string;   // Optional Deployment Link
+  paperUrl?: string;  // Optional Research Paper Link
 }
 
 export default function CodeProject({ 
@@ -18,8 +20,10 @@ export default function CodeProject({
   title, 
   description, 
   techStack, 
+  role,
   githubUrl, 
-  liveUrl 
+  liveUrl,
+  paperUrl
 }: CodeProjectProps) {
   const [isOpen, setIsOpen] = useState(false);
   const { playHover, playClick } = useNeonAudio();
@@ -37,6 +41,11 @@ export default function CodeProject({
         <div className="flex items-center gap-4 text-zinc-400 group-hover:text-white transition-colors duration-300">
           <span className="text-green-500 font-black">{">"}</span>
           <span className="tracking-widest">execute ./{id}.sh</span>
+          {role && (
+            <span className="hidden sm:inline-block px-2 py-0.5 text-[9px] uppercase tracking-[0.2em] border border-zinc-800 text-zinc-500 group-hover:text-zinc-300 group-hover:border-zinc-700 transition-colors">
+              {role}
+            </span>
+          )}
         </div>
         <div className="flex items-center gap-3">
           <span className="text-[10px] uppercase tracking-[0.2em] text-zinc-600 group-hover:text-zinc-400 transition-colors">
@@ -93,7 +102,7 @@ export default function CodeProject({
               </div>
 
               {/* 3. External Links Section */}
-              <div className="flex gap-6 pt-4">
+              <div className="flex flex-wrap gap-6 pt-4">
                 {githubUrl && (
                   <motion.a 
                     href={githubUrl} 
@@ -118,6 +127,18 @@ export default function CodeProject({
                     className="text-xs tracking-[0.2em] uppercase text-zinc-400 transition-colors border-b border-zinc-800 hover:border-white pb-1"
                   >
                     [Deploy_Live]
+                  </motion.a>
+                )}
+
+                {paperUrl && (
+                  <motion.a 
+                    href={paperUrl} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    whileHover={{ x: 5, color: "#fff" }}
+                    className="text-xs tracking-[0.2em] uppercase text-zinc-400 transition-colors border-b border-zinc-800 hover:border-white pb-1"
+                  >
+                    [Read_Paper]
                   </motion.a>
                 )}
               </div>
