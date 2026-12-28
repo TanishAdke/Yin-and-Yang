@@ -88,7 +88,7 @@ export default function FullStackPage() {
         )}
       </AnimatePresence>
 
-      <div className="relative z-20 w-full h-full flex flex-col md:flex-row pointer-events-none pb-24 pt-16">
+      <div className="relative z-20 w-full h-full flex flex-col md:flex-row pointer-events-none pb-36 pt-16">
         
         {/* Left Content (Frontend & Product) — extra md:pr-28 keeps labels clear of the center Yin-Yang */}
         <section className="flex-1 px-8 md:pr-32 lg:pr-36 flex flex-col justify-center items-center md:items-end border-r border-zinc-100/50 pointer-events-auto">
@@ -173,13 +173,13 @@ export default function FullStackPage() {
       </div>
 
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.85, delay: 0.15 }} className="absolute top-8 w-full flex justify-center pointer-events-none z-[60]">
-        <div className="flex w-full max-w-[100vw] text-[10px] md:text-[12px] font-black tracking-[1.8em] uppercase">
+        <div className="flex w-full max-w-[100vw] text-[10px] md:text-[12px] font-black tracking-[1.2em] lg:tracking-[1.6em] uppercase">
           <div className="w-1/2 text-right pr-4 text-black mix-blend-difference">Tanish Adke</div>
           <div className="w-1/2 text-left pl-4 text-white">AI &amp; DS &apos;27</div>
         </div>
       </motion.div>
       
-      <motion.div initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.85, ease: cinematicEase, delay: 0.35 }} className="absolute bottom-0 w-full bg-zinc-950/80 backdrop-blur-lg border-t border-white/10 py-4 flex flex-wrap justify-center items-center gap-x-12 gap-y-2 z-[60] pointer-events-auto">
+      <motion.div initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.85, ease: cinematicEase, delay: 0.35 }} className="absolute bottom-0 w-full bg-zinc-950/80 backdrop-blur-lg border-t border-white/10 py-3 flex flex-wrap justify-center items-center gap-x-12 gap-y-1 z-[60] pointer-events-auto">
         <div className="w-full text-center">
           <span className="text-[8px] font-black tracking-[1em] uppercase text-zinc-500">Core Integrations</span>
         </div>

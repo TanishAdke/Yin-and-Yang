@@ -28,7 +28,7 @@ export default function PortfolioDock() {
   if (pathname === "/showcase") {
     positionClass = "bottom-[6vh] translate-y-1/2 left-1/2 -translate-x-1/2";
   } else if (pathname === "/fullstack") {
-    positionClass = "top-5 right-5 max-md:top-auto max-md:bottom-[92px] max-md:right-auto max-md:left-1/2 max-md:-translate-x-1/2";
+    positionClass = "bottom-[84px] left-1/2 -translate-x-1/2";
   }
 
   const navClass = (active: boolean) =>
