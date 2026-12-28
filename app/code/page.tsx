@@ -64,43 +64,6 @@ const CODE_PROJECTS = [
     githubUrl: "https://github.com/TanishAdke/Enterprise-AI-Knowledge-Assistant",
     paperUrl: "https://www.irjmets.com/paperdetail.php?paperId=1ca5318b34ad00e5728c359db5e0345c",
   },
-  {
-    id: "yin-and-yang",
-    title: "Yin & Yang Portfolio",
-    role: "Solo",
-    description:
-      "Competition-winning dual-state portfolio built around the Yin & Yang philosophy, combining Framer Motion choreography with the Web Audio API.",
-    techStack: ["Next.js", "TypeScript", "Framer Motion", "Tailwind CSS"],
-    githubUrl: "https://github.com/TanishAdke/Yin-and-Yang",
-    liveUrl: "https://zenith-ta.vercel.app/",
-  },
-  {
-    id: "cloudops-sim",
-    title: "CloudOps Environment Simulator",
-    role: "Team · Meta Hackathon",
-    description:
-      "OpenEnv-compliant CloudOps simulation environment for evaluating AI agents on DevOps tasks (GET, RESET, STATE, STEP, END actions).",
-    techStack: ["Python", "FastAPI", "Docker", "OpenEnv"],
-    githubUrl: "https://github.com/TanishAdke/Cloud-Simulation",
-  },
-  {
-    id: "voice-stress-ai",
-    title: "AI Voice Stress Detection System",
-    role: "Team",
-    description:
-      "Full-stack application analyzing vocal frequency patterns to score conversational stress. Contributed frontend architecture and voice-separation research.",
-    techStack: ["Next.js", "TypeScript", "FastAPI", "librosa"],
-    githubUrl: "https://github.com/TanishAdke/AI-Voice-Stress-Detection-System",
-  },
-  {
-    id: "socket-chat",
-    title: "SocketChat-JavaFX",
-    role: "Solo",
-    description:
-      "Multi-threaded client-server LAN chat application using ServerSocket, ExecutorService thread pools, ConcurrentHashMap session management, and a JavaFX UI.",
-    techStack: ["Java", "JavaFX", "TCP Sockets"],
-    githubUrl: "https://github.com/TanishAdke/SocketChat-JavaFX",
-  },
 ];
 
 export default function CodePage() {
@@ -115,7 +78,7 @@ export default function CodePage() {
   const handleReturn = () => {
     playClick();
     setIsExiting(true);
-    setTimeout(() => router.push("/fullstack"), 420);
+    setTimeout(() => router.push("/fullstack"), 620);
   };
 
   return (
@@ -123,7 +86,7 @@ export default function CodePage() {
       <div className="absolute inset-0 z-0 opacity-20 pointer-events-none" style={{ backgroundImage: 'linear-gradient(#333 1px, transparent 1px), linear-gradient(90deg, #333 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
 
       <AnimatePresence>
-        {isExiting && <motion.div initial={{ width: 0 }} animate={{ width: "100vw" }} transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }} className="fixed top-0 right-0 bottom-0 z-[100] bg-white pointer-events-none" />}
+        {isExiting && <motion.div initial={{ width: 0 }} animate={{ width: "100vw" }} transition={{ duration: 0.62, ease: [0.16, 1, 0.3, 1] }} className="fixed top-0 right-0 bottom-0 z-[100] bg-white pointer-events-none" />}
       </AnimatePresence>
 
       <div className="w-full p-8 md:p-12 flex justify-between items-start z-50 relative">
@@ -186,11 +149,27 @@ export default function CodePage() {
 
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.15 }}>
           {CODE_PROJECTS.map((project, index) => (
-            <motion.div key={project.id} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.3, delay: 0.15 + (index * 0.035) }}>
+            <motion.div
+              key={project.id}
+              initial={{ opacity: 0, x: 18 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.65, delay: 0.18 + (index * 0.07), ease: [0.16, 1, 0.3, 1] }}
+            >
               <CodeProject {...project} />
             </motion.div>
           ))}
         </motion.div>
+
+        <div className="mt-10 flex justify-end font-mono text-[10px] uppercase tracking-[0.25em]">
+          <a
+            href="https://github.com/TanishAdke?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-zinc-500 hover:text-white border-b border-zinc-800 hover:border-white pb-1 transition-colors"
+          >
+            [View all repositories on GitHub ↗]
+          </a>
+        </div>
       </div>
     </main>
   );

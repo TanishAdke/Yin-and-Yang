@@ -17,7 +17,7 @@ A competition-winning interactive portfolio built around the philosophy of **Yin
 - **Yang (`/yang`)** — AI, RAG & Backend Systems (`Python / FastAPI`, `Hybrid RAG / LLMs`, `Qdrant / PostgreSQL`, `Docker / CI / Linux`, `Rust / C++`)
 - **Yin & Yang (`/fullstack`)** — Combined view bridging interface engineering and AI product systems
 - **Frontend Showcase (`/showcase`)** — Horizontal showcase of live UI demos & product work (*B2B Client Portal*, *Yin & Yang Portfolio*, *Daksha Web Platform*, *Voice Stress Detection UI*, *Victus Thermal UI*); `/video` redirects here
-- **Projects (`/code`)** — Ranked solo-first engineering showcase (*Hybrid RAG Studio*, *Victus Thermal Controller (Rust)*, *B2B Client Portal*, *Cinematic 3D LUT Generator*, *Gesture Combat Controller*, *Enterprise AI Knowledge Assistant + IRJMETS paper*, and more) with experience, publication, award, and contact summary
+- **Projects (`/code`)** — Top 6 ranked engineering showcase (*Hybrid RAG Studio*, *Victus Thermal Controller (Rust)*, *B2B Client Portal*, *Cinematic 3D LUT Generator*, *Gesture Combat Controller*, *Enterprise AI Knowledge Assistant + IRJMETS paper*) with experience, publication, award, and contact summary
 
 ## Tech Stack
 
