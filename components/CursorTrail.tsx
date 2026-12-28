@@ -2,108 +2,153 @@
 
 import React, { useEffect, useRef } from "react";
 
+interface TrailPoint {
+  x: number;
+  y: number;
+  t: number;
+  speed: number;
+}
+
 export default function CursorTrail() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const points = useRef<{ x: number; y: number; age: number; speed: number }[]>([]);
 
   useEffect(() => {
+    // Skip entirely on touch-only devices or reduced-motion preference
+    const isTouch = window.matchMedia("(pointer: coarse)").matches;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (isTouch || reducedMotion) return;
+
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
 
-    // --- SETTINGS ---
-    const NORMAL_LIFE = 12; // Length of trail when slow
-    const SPEED_LIFE = 30;  // Length of trail when fast
-    const THRESHOLD = 35;   // Speed needed to trigger the "Long Line"
+    const NORMAL_MS = 200;
+    const SPEED_MS = 420;
+    const SPEED_THRESHOLD = 35;
+
+    let points: TrailPoint[] = [];
+    let rafId: number | null = null;
+    let dpr = 1;
+    let width = 0;
+    let height = 0;
 
     const resize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
-    const handleMouseMove = (e: MouseEvent) => {
-      const lastPoint = points.current[points.current.length - 1];
-      let currentSpeed = 0;
+    const render = (now: number) => {
+      ctx.clearRect(0, 0, width, height);
 
-      if (lastPoint) {
-        const dx = e.clientX - lastPoint.x;
-        const dy = e.clientY - lastPoint.y;
-        currentSpeed = Math.sqrt(dx * dx + dy * dy);
+      // Prune expired points in place
+      let writeIdx = 0;
+      for (let i = 0; i < points.length; i++) {
+        const p = points[i];
+        const life = p.speed > SPEED_THRESHOLD ? SPEED_MS : NORMAL_MS;
+        if (now - p.t < life) {
+          points[writeIdx++] = p;
+        }
       }
+      points.length = writeIdx;
 
-      points.current.push({ 
-        x: e.clientX, 
-        y: e.clientY, 
-        age: 0, 
-        speed: currentSpeed 
-      });
-    };
+      if (points.length > 1) {
+        ctx.lineCap = "round";
+        for (let i = 1; i < points.length; i++) {
+          const p0 = points[i - 1];
+          const p1 = points[i];
+          const life = p1.speed > SPEED_THRESHOLD ? SPEED_MS : NORMAL_MS;
+          const opacity = 1 - (now - p1.t) / life;
+          if (opacity <= 0) continue;
 
-    window.addEventListener("resize", resize);
-    window.addEventListener("mousemove", handleMouseMove);
-    resize();
+          // Fake soft glow with a wider faint stroke instead of CPU-heavy ctx.shadowBlur
+          if (p1.speed > SPEED_THRESHOLD) {
+            ctx.beginPath();
+            ctx.moveTo(p0.x, p0.y);
+            ctx.lineTo(p1.x, p1.y);
+            ctx.strokeStyle = `rgba(255, 255, 255, ${(opacity * 0.22).toFixed(3)})`;
+            ctx.lineWidth = 6 * opacity;
+            ctx.stroke();
 
-    const render = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      // 1. Update Age
-      points.current.forEach(p => p.age++);
-
-      // 2. Filter out old points
-      // If the point was created during a high-speed move, it lives longer
-      points.current = points.current.filter(p => {
-        const lifeSpan = p.speed > THRESHOLD ? SPEED_LIFE : NORMAL_LIFE;
-        return p.age < lifeSpan;
-      });
-
-      // 3. Draw the Trail
-      if (points.current.length > 1) {
-        for (let i = 1; i < points.current.length; i++) {
-          const p0 = points.current[i - 1];
-          const p1 = points.current[i];
-          
-          // Calculate fade based on age vs its specific lifespan
-          const lifeSpan = p1.speed > THRESHOLD ? SPEED_LIFE : NORMAL_LIFE;
-          const opacity = 1 - (p1.age / lifeSpan);
-
-          ctx.beginPath();
-          ctx.moveTo(p0.x, p0.y);
-          ctx.lineTo(p1.x, p1.y);
-
-          // THE STRETCH EFFECT:
-          // Fast movements get a thicker, brighter glow
-          if (p1.speed > THRESHOLD) {
-            ctx.strokeStyle = `rgba(255, 255, 255, ${opacity * 0.8})`;
-            ctx.lineWidth = 2.5 * opacity;
-            ctx.shadowBlur = 10;
-            ctx.shadowColor = "white";
+            ctx.beginPath();
+            ctx.moveTo(p0.x, p0.y);
+            ctx.lineTo(p1.x, p1.y);
+            ctx.strokeStyle = `rgba(255, 255, 255, ${(opacity * 0.78).toFixed(3)})`;
+            ctx.lineWidth = 2.2 * opacity;
+            ctx.stroke();
           } else {
-            ctx.strokeStyle = `rgba(255, 255, 255, ${opacity * 0.4})`;
+            ctx.beginPath();
+            ctx.moveTo(p0.x, p0.y);
+            ctx.lineTo(p1.x, p1.y);
+            ctx.strokeStyle = `rgba(255, 255, 255, ${(opacity * 0.42).toFixed(3)})`;
             ctx.lineWidth = 1.2 * opacity;
-            ctx.shadowBlur = 0;
+            ctx.stroke();
           }
-
-          ctx.lineCap = "round";
-          ctx.stroke();
         }
       }
 
-      requestAnimationFrame(render);
+      // Idle-sleep: stop looping once trail fades out
+      if (points.length > 0) {
+        rafId = requestAnimationFrame(render);
+      } else {
+        rafId = null;
+      }
     };
 
-    const animId = requestAnimationFrame(render);
+    const startLoop = () => {
+      if (rafId === null) {
+        rafId = requestAnimationFrame(render);
+      }
+    };
+
+    const handleMouseMove = (e: MouseEvent) => {
+      const last = points[points.length - 1];
+      let speed = 0;
+      if (last) {
+        const dx = e.clientX - last.x;
+        const dy = e.clientY - last.y;
+        speed = Math.hypot(dx, dy);
+      }
+      // Cap stored points for consistent O(1)-ish draw cost
+      if (points.length > 64) {
+        points = points.slice(-48);
+      }
+      points.push({ x: e.clientX, y: e.clientY, t: performance.now(), speed });
+      startLoop();
+    };
+
+    const handleVisibility = () => {
+      if (document.hidden && rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+        points.length = 0;
+        ctx.clearRect(0, 0, width, height);
+      }
+    };
+
+    window.addEventListener("resize", resize, { passive: true });
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    document.addEventListener("visibilitychange", handleVisibility);
+    resize();
 
     return () => {
       window.removeEventListener("resize", resize);
       window.removeEventListener("mousemove", handleMouseMove);
-      cancelAnimationFrame(animId);
+      document.removeEventListener("visibilitychange", handleVisibility);
+      if (rafId !== null) cancelAnimationFrame(rafId);
     };
   }, []);
 
   return (
     <canvas
       ref={canvasRef}
+      aria-hidden="true"
       className="fixed inset-0 pointer-events-none z-[9999] mix-blend-difference"
     />
   );

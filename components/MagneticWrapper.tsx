@@ -3,44 +3,44 @@
 import React, { useRef } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 
-// 1. Define the props so TypeScript knows what 'children' is
 interface MagneticWrapperProps {
   children: React.ReactNode;
   className?: string;
 }
 
+const SPRING_CONFIG = { damping: 16, stiffness: 320, mass: 0.45 };
+
 export default function MagneticWrapper({ children, className = "" }: MagneticWrapperProps) {
-  // 2. Strictly type the ref to an HTMLDivElement
   const ref = useRef<HTMLDivElement>(null);
-  
-  // Motion values track the pull offset
+  const rectRef = useRef<DOMRect | null>(null);
+
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
-  // Apply a "bouncy" spring physics profile so it snaps back into place
-  const springConfig = { damping: 15, stiffness: 300, mass: 0.5 };
-  const springX = useSpring(x, springConfig);
-  const springY = useSpring(y, springConfig);
+  const springX = useSpring(x, SPRING_CONFIG);
+  const springY = useSpring(y, SPRING_CONFIG);
 
-  // 3. Type the mouse event so we can safely read clientX/clientY
+  const handleMouseEnter = () => {
+    if (ref.current) {
+      rectRef.current = ref.current.getBoundingClientRect();
+    }
+  };
+
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!ref.current) return;
-    const { left, top, width, height } = ref.current.getBoundingClientRect();
-    
-    // Find the exact dead-center of the element
-    const centerX = left + width / 2;
-    const centerY = top + height / 2;
+    // Cache rect on enter to avoid forced synchronous layout reads on every mousemove
+    const rect = rectRef.current ?? ref.current?.getBoundingClientRect();
+    if (!rect) return;
+    rectRef.current = rect;
 
-    // Calculate how far the mouse is from the center, and pull it by 10%
-    const distanceX = (e.clientX - centerX) * 0.10;
-    const distanceY = (e.clientY - centerY) * 0.10;
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
 
-    x.set(distanceX);
-    y.set(distanceY);
+    x.set((e.clientX - centerX) * 0.1);
+    y.set((e.clientY - centerY) * 0.1);
   };
 
   const handleMouseLeave = () => {
-    // Snap back to exactly 0,0 when the mouse leaves
+    rectRef.current = null;
     x.set(0);
     y.set(0);
   };
@@ -48,6 +48,7 @@ export default function MagneticWrapper({ children, className = "" }: MagneticWr
   return (
     <motion.div
       ref={ref}
+      onMouseEnter={handleMouseEnter}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{ x: springX, y: springY }}
