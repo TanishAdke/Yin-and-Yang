@@ -8,12 +8,99 @@ import YinYangButton from "@/components/YinYangButton";
 import { useNeonAudio } from "@/app/hooks/useNeonAudio";
 
 const CODE_PROJECTS = [
-  { id: "Voice Assistant", title: "Voice Assistant", description: "A simple voice assistant built with Python with limited functionality", techStack: ["Python", "API", "Local Database"], githubUrl: "https://github.com/TanishAdke/Voice-Assistant.git" },
-  { id: "Zenith", title: "Dual-State Portfolio", description: "Highly interactive, state-driven portfolio utilizing the Web Audio API and Framer Motion.", techStack: ["Next.js", "React", "Framer Motion"], githubUrl: "https://github.com/TanishAdke/Yin-and-Yang.git" },
-  { id: "YouTube Downloader", title: "YouTube Downloader executable", description: "A simple executable for downloading YouTube videos.", techStack: ["Python", "yt-dlp", "ffmpeg"], githubUrl: "https://github.com/TanishAdke/YouTubeDownloader.git" },
-  { id: "Socket_Chat", title: "Text app", description: "Real-time chat application built with WebSockets, featuring dynamic rooms and user authentication.", techStack: ["Java", "JavaFX", "Socket.io"], githubUrl: "https://github.com/TanishAdke/SocketChat-JavaFX.git" },
-  { id: "Atmosphere", title: "Atmosphere", description: "A simple weather checking application with API integration.", techStack: ["CSS", "HTML", "JavaScript","API Integration"], githubUrl: "https://github.com/TanishAdke/WeatherChecker.git" },
-  { id: "Simulator", title: "Cloud Simulation", description: "A Cloud Bucket system simulator that reciprocates GET, RESET, STATE, STEP, END functionalities", techStack: ["Python", "LiteLLM","Llama API"], githubUrl:"https://github.com/TanishAdke/Cloud-Simulation?tab=readme-ov-file"}, 
+  {
+    id: "hybrid-rag-studio",
+    title: "Hybrid RAG Studio",
+    role: "Solo",
+    description:
+      "Zero-Docker, local-first Hybrid RAG engine with from-scratch Okapi BM25 (EN + RU/Cyrillic tokenization & stopwords), local LSA dense search, Reciprocal Rank Fusion (RRF), stage-2 feature reranking, citation auditing, and an automated eval harness (Recall@3 1.000, MRR 1.000 on EN/RU corpora). Includes optional Docker Compose and 7/7 pytest CI.",
+    techStack: ["Python", "FastAPI", "BM25 + RRF", "LSA", "Docker", "pytest"],
+    githubUrl: "https://github.com/TanishAdke/hybrid-rag-studio",
+  },
+  {
+    id: "victus-thermal-rs",
+    title: "Victus Thermal Controller (Rust)",
+    role: "Solo",
+    description:
+      "Low-level thermal controller for HP Victus (AMD SmartShift) laptops built with direct ADLX/RyzenAdj FFI and a native powrprof CPPC boost fallback. Cut GPU temps and improved sustained gaming performance from 99°C / 33 FPS to ~81°C / 60 FPS.",
+    techStack: ["Rust", "egui", "Win32 FFI", "AMD ADLX", "RyzenAdj"],
+    githubUrl: "https://github.com/TanishAdke/victus-thermal-rs",
+  },
+  {
+    id: "b2b-client-portal",
+    title: "B2B Client Portal",
+    role: "Solo",
+    description:
+      "Interactive RU/EN B2B buyer portal prototype tracking order processing status in real time with a client-side PDF 1.4 invoice generator and Vitest unit tests.",
+    techStack: ["React 19", "TypeScript", "Vite", "Tailwind CSS", "Vitest"],
+    githubUrl: "https://github.com/TanishAdke/b2b-client-portal",
+    liveUrl: "https://tanishadke.github.io/b2b-client-portal/",
+  },
+  {
+    id: "lut-generator",
+    title: "Cinematic 3D LUT Generator",
+    role: "Solo",
+    description:
+      "Desktop color-grading pipeline that extracts dominant palettes from reference images using K-Means clustering in CIELAB space and exports .cube 3D LUTs with luminance-based split toning and smoothstep interpolation.",
+    techStack: ["Python", "OpenCV", "NumPy", "scikit-learn", "CustomTkinter"],
+    githubUrl: "https://github.com/TanishAdke/LUT-Generator",
+  },
+  {
+    id: "gesture-combat",
+    title: "Gesture Combat Controller",
+    role: "Solo",
+    description:
+      "Browser-based real-time MediaPipe hand-gesture controller that streams low-latency input events over WebSockets to a local Python server.",
+    techStack: ["JavaScript", "MediaPipe", "WebSockets", "Python"],
+    githubUrl: "https://github.com/TanishAdke/Gesture-Combat-Controller",
+  },
+  {
+    id: "enterprise-rag",
+    title: "Enterprise AI Knowledge Assistant",
+    role: "Team · IRJMETS",
+    description:
+      "Multi-tenant enterprise RAG knowledge assistant and peer-reviewed IRJMETS publication (Nov 2026). Owned PDF/DOCX/TXT parsing, multi-strategy chunking, Qdrant vector DB integration with client_id tenant isolation, and Docker Compose architecture.",
+    techStack: ["Python", "FastAPI", "LangChain", "Qdrant", "PostgreSQL", "Docker"],
+    githubUrl: "https://github.com/TanishAdke/Enterprise-AI-Knowledge-Assistant",
+    paperUrl: "https://www.irjmets.com/paperdetail.php?paperId=1ca5318b34ad00e5728c359db5e0345c",
+  },
+  {
+    id: "yin-and-yang",
+    title: "Yin & Yang Portfolio",
+    role: "Solo",
+    description:
+      "Competition-winning dual-state portfolio built around the Yin & Yang philosophy, combining Framer Motion choreography with the Web Audio API.",
+    techStack: ["Next.js", "TypeScript", "Framer Motion", "Tailwind CSS"],
+    githubUrl: "https://github.com/TanishAdke/Yin-and-Yang",
+    liveUrl: "https://zenith-ta.vercel.app/",
+  },
+  {
+    id: "cloudops-sim",
+    title: "CloudOps Environment Simulator",
+    role: "Team · Meta Hackathon",
+    description:
+      "OpenEnv-compliant CloudOps simulation environment for evaluating AI agents on DevOps tasks (GET, RESET, STATE, STEP, END actions).",
+    techStack: ["Python", "FastAPI", "Docker", "OpenEnv"],
+    githubUrl: "https://github.com/TanishAdke/Cloud-Simulation",
+  },
+  {
+    id: "voice-stress-ai",
+    title: "AI Voice Stress Detection System",
+    role: "Team",
+    description:
+      "Full-stack application analyzing vocal frequency patterns to score conversational stress. Contributed frontend architecture and voice-separation research.",
+    techStack: ["Next.js", "TypeScript", "FastAPI", "librosa"],
+    githubUrl: "https://github.com/TanishAdke/AI-Voice-Stress-Detection-System",
+  },
+  {
+    id: "socket-chat",
+    title: "SocketChat-JavaFX",
+    role: "Solo",
+    description:
+      "Multi-threaded client-server LAN chat application using ServerSocket, ExecutorService thread pools, ConcurrentHashMap session management, and a JavaFX UI.",
+    techStack: ["Java", "JavaFX", "TCP Sockets"],
+    githubUrl: "https://github.com/TanishAdke/SocketChat-JavaFX",
+  },
 ];
 
 export default function CodePage() {
