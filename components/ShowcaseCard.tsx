@@ -11,6 +11,7 @@ interface ShowcaseCardProps {
   summary: string;
   stack: string[];
   metric?: string;
+  imageSrc?: string;
   href?: string;
   linkLabel?: string;
 }
@@ -22,6 +23,7 @@ export default function ShowcaseCard({
   summary,
   stack,
   metric,
+  imageSrc,
   href,
   linkLabel = "Open Project",
 }: ShowcaseCardProps) {
@@ -54,44 +56,74 @@ export default function ShowcaseCard({
         </span>
       </div>
 
-      {/* Placeholder UI Frame — ready for real screenshots */}
-      <div className="relative w-full aspect-video bg-zinc-950 rounded-lg overflow-hidden border border-zinc-200 group-hover:border-black/30 group-hover:shadow-2xl transition-all duration-500 flex flex-col justify-between p-6 text-white">
-        <div
-          className="absolute inset-0 opacity-20 pointer-events-none"
-          style={{
-            backgroundImage:
-              "linear-gradient(#444 1px, transparent 1px), linear-gradient(90deg, #444 1px, transparent 1px)",
-            backgroundSize: "24px 24px",
-          }}
-        />
+      {/* Visual Preview Frame (Real Screenshot or Fallback Card) */}
+      <div className="relative w-full aspect-video bg-zinc-950 rounded-lg overflow-hidden border border-zinc-200 group-hover:border-black/30 group-hover:shadow-2xl transition-all duration-500 flex flex-col justify-between">
+        {imageSrc ? (
+          <>
+            <motion.img
+              src={imageSrc}
+              alt={`${title} screenshot`}
+              animate={{ scale: isHovered ? 1.04 : 1 }}
+              transition={{ duration: 0.6, ease: "easeOut" }}
+              className="absolute inset-0 w-full h-full object-cover object-top"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/15 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+            {metric && (
+              <span className="relative z-10 self-start m-3 px-2 py-0.5 bg-black/75 backdrop-blur-sm border border-white/15 text-[9px] font-mono uppercase tracking-[0.15em] text-zinc-100">
+                {metric}
+              </span>
+            )}
+            <div className="relative z-10 p-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-wrap gap-1.5 mt-auto">
+              {stack.map((tech) => (
+                <span
+                  key={tech}
+                  className="px-2 py-0.5 bg-black/75 border border-white/15 text-[9px] font-mono uppercase tracking-widest text-zinc-100"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </>
+        ) : (
+          <div className="relative w-full h-full flex flex-col justify-between p-6 text-white">
+            <div
+              className="absolute inset-0 opacity-20 pointer-events-none"
+              style={{
+                backgroundImage:
+                  "linear-gradient(#444 1px, transparent 1px), linear-gradient(90deg, #444 1px, transparent 1px)",
+                backgroundSize: "24px 24px",
+              }}
+            />
 
-        <div className="relative z-10 flex items-center justify-between font-mono text-[10px] text-zinc-400">
-          <div className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-zinc-700 group-hover:bg-white transition-colors" />
-            <span className="w-2 h-2 rounded-full bg-zinc-800" />
-            <span className="w-2 h-2 rounded-full bg-zinc-800" />
+            <div className="relative z-10 flex items-center justify-between font-mono text-[10px] text-zinc-400">
+              <div className="flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-zinc-700 group-hover:bg-white transition-colors" />
+                <span className="w-2 h-2 rounded-full bg-zinc-800" />
+                <span className="w-2 h-2 rounded-full bg-zinc-800" />
+              </div>
+              {metric && (
+                <span className="uppercase tracking-[0.15em] text-zinc-300">
+                  {metric}
+                </span>
+              )}
+            </div>
+
+            <p className="relative z-10 text-xs sm:text-sm text-zinc-300 leading-relaxed font-sans">
+              {summary}
+            </p>
+
+            <div className="relative z-10 flex flex-wrap gap-1.5">
+              {stack.map((tech) => (
+                <span
+                  key={tech}
+                  className="px-2 py-0.5 bg-white/10 border border-white/10 text-[9px] font-mono uppercase tracking-widest text-zinc-200"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
           </div>
-          {metric && (
-            <span className="uppercase tracking-[0.15em] text-zinc-300">
-              {metric}
-            </span>
-          )}
-        </div>
-
-        <p className="relative z-10 text-xs sm:text-sm text-zinc-300 leading-relaxed font-sans">
-          {summary}
-        </p>
-
-        <div className="relative z-10 flex flex-wrap gap-1.5">
-          {stack.map((tech) => (
-            <span
-              key={tech}
-              className="px-2 py-0.5 bg-white/10 border border-white/10 text-[9px] font-mono uppercase tracking-widest text-zinc-200"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
+        )}
 
         <motion.div
           initial={{ opacity: 0 }}

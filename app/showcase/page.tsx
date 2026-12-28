@@ -11,10 +11,37 @@ import { useNeonAudio } from "@/app/hooks/useNeonAudio";
 const SHOWCASE_ITEMS = [
   {
     id: 1,
-    index: "01 / 05",
+    index: "01 / 06",
+    title: "Hybrid RAG Studio",
+    category: "Solo · AI & FastAPI",
+    metric: "BM25 + LSA + RRF",
+    imageSrc: "/showcase/hybrid-rag-studio.png",
+    summary:
+      "Zero-Docker Hybrid RAG engine with EN + RU/Cyrillic BM25 tokenization, LSA dense search, RRF fusion, reranking, citation audit, and eval suite.",
+    stack: ["Python", "FastAPI", "BM25 + RRF", "Docker"],
+    href: "https://github.com/TanishAdke/hybrid-rag-studio",
+    linkLabel: "GitHub",
+  },
+  {
+    id: 2,
+    index: "02 / 06",
+    title: "Victus Thermal UI",
+    category: "Solo · Desktop / Rust",
+    metric: "99°C → ~81°C",
+    imageSrc: "/showcase/victus-thermal-rs.png",
+    summary:
+      "Real-time AMD SmartShift telemetry and thermostat desktop UI built with egui over direct ADLX/RyzenAdj FFI and Windows CPPC fallback.",
+    stack: ["Rust", "egui", "Win32 FFI", "AMD ADLX"],
+    href: "https://github.com/TanishAdke/victus-thermal-rs",
+    linkLabel: "GitHub",
+  },
+  {
+    id: 3,
+    index: "03 / 06",
     title: "B2B Client Portal",
     category: "Live Demo · RU/EN",
     metric: "PDF 1.4 + Vitest",
+    imageSrc: "/showcase/b2b-client-portal.png",
     summary:
       "Interactive buyer portal tracking order processing status in real time with a client-side PDF 1.4 invoice generator and responsive dashboard UI.",
     stack: ["React 19", "TypeScript", "Vite", "Tailwind CSS"],
@@ -22,50 +49,40 @@ const SHOWCASE_ITEMS = [
     linkLabel: "Live Demo",
   },
   {
-    id: 2,
-    index: "02 / 05",
+    id: 4,
+    index: "04 / 06",
+    title: "Cinematic 3D LUT Generator",
+    category: "Solo · Desktop / ML",
+    metric: "CIELAB K-Means",
+    imageSrc: "/showcase/lut-generator.png",
+    summary:
+      "Extracts dominant palettes from reference images using K-Means clustering in CIELAB space and exports .cube 3D LUTs with live preview.",
+    stack: ["Python", "OpenCV", "scikit-learn", "CustomTkinter"],
+    href: "https://github.com/TanishAdke/LUT-Generator",
+    linkLabel: "GitHub",
+  },
+  {
+    id: 5,
+    index: "05 / 06",
     title: "Yin & Yang Portfolio",
     category: "Live Demo · Solo",
     metric: "Framer + Web Audio",
+    imageSrc: "/showcase/yin-and-yang.png",
     summary:
-      "Competition-winning dual-state portfolio built around the Yin & Yang philosophy with choreographed Framer Motion transitions and synthesized hover/click audio.",
+      "Competition-winning dual-state portfolio built around the Yin & Yang philosophy with choreographed Framer Motion transitions and synthesized audio.",
     stack: ["Next.js", "TypeScript", "Framer Motion", "Tailwind CSS"],
     href: "https://zenith-ta.vercel.app/",
     linkLabel: "Live Site",
   },
   {
-    id: 3,
-    index: "03 / 05",
+    id: 6,
+    index: "06 / 06",
     title: "Daksha Web Platform",
     category: "Internship · Oct–Dec 2026",
     metric: "~200 ms Faster",
     summary:
       "Maintained client and server components for Daksha Dies and Moulds, optimized API gateway and auth/login screens (~200 ms faster loads), and added internal RAG search.",
     stack: ["Next.js", "TSX", "Tailwind CSS", "RAG"],
-  },
-  {
-    id: 4,
-    index: "04 / 05",
-    title: "Voice Stress Detection UI",
-    category: "Team Project · Frontend",
-    metric: "Audio Analytics",
-    summary:
-      "Full-stack web app scoring conversational stress from vocal frequency patterns. Owned frontend interface and contributed voice-separation research.",
-    stack: ["Next.js", "TypeScript", "FastAPI", "librosa"],
-    href: "https://github.com/TanishAdke/AI-Voice-Stress-Detection-System",
-    linkLabel: "GitHub",
-  },
-  {
-    id: 5,
-    index: "05 / 05",
-    title: "Victus Thermal UI",
-    category: "Solo · Desktop / Rust",
-    metric: "99°C → ~81°C",
-    summary:
-      "Real-time AMD SmartShift telemetry and thermostat desktop UI built with egui over direct ADLX/RyzenAdj FFI and Windows CPPC fallback.",
-    stack: ["Rust", "egui", "Win32 FFI", "AMD ADLX"],
-    href: "https://github.com/TanishAdke/victus-thermal-rs",
-    linkLabel: "GitHub",
   },
 ];
 
