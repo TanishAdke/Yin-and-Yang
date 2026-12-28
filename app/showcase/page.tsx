@@ -147,9 +147,10 @@ export default function ShowcasePage() {
   }, []);
 
   const handleReturn = () => {
+    if (isExiting) return;
     playClick();
     setIsExiting(true);
-    setTimeout(() => router.push("/fullstack"), 620);
+    setTimeout(() => router.push("/fullstack"), 650);
   };
 
   return (
@@ -162,10 +163,11 @@ export default function ShowcasePage() {
       <AnimatePresence>
         {isExiting && (
           <motion.div
-            initial={{ width: 0 }}
-            animate={{ width: "100vw" }}
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            exit={{ opacity: 0 }}
             transition={{ duration: 0.62, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-[100] bg-black pointer-events-none"
+            className="fixed inset-0 z-[100] bg-black origin-left pointer-events-none"
           />
         )}
       </AnimatePresence>
