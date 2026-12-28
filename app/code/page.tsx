@@ -136,6 +136,50 @@ export default function CodePage() {
       </div>
 
       <div className="relative z-20 w-full max-w-4xl mx-auto px-8 pb-24 mt-10">
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.25 }}
+          className="mb-10 pb-8 border-b border-zinc-800 font-mono text-xs text-zinc-400 space-y-2"
+        >
+          <p className="text-[10px] tracking-[0.3em] uppercase text-zinc-500">
+            [PROFILE] Tanish Adke · B.Tech AI &amp; DS &apos;27 (Shivaji University)
+          </p>
+          <p className="leading-relaxed">
+            <span className="text-green-500">EXP:</span> Software Development Intern, Daksha Dies and Moulds (Oct–Dec 2026) — Next.js / TypeScript / Tailwind platform, ~200 ms gateway &amp; auth optimization, internal RAG doc search.
+          </p>
+          <p className="leading-relaxed">
+            <span className="text-green-500">PUB:</span>{" "}
+            <a
+              href="https://www.irjmets.com/paperdetail.php?paperId=1ca5318b34ad00e5728c359db5e0345c"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline decoration-zinc-700 hover:text-white hover:decoration-white transition-colors"
+            >
+              IRJMETS (Nov 2026) — RAG-Based Enterprise Document Assistant
+            </a>{" "}
+            · 1st Place Vibe Coding, TECHTREND 2.0 2K26
+          </p>
+          <p className="leading-relaxed">
+            <span className="text-green-500">LANG:</span> English (B2–C1) · Russian (A2, active) ·{" "}
+            <span className="text-green-500">TZ:</span> IST (MSK+2.5, Remote)
+          </p>
+          <div className="flex flex-wrap gap-5 pt-2 text-[10px] uppercase tracking-[0.2em]">
+            <a href="https://t.me/TanishAdke" target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-white border-b border-zinc-800 hover:border-white pb-0.5 transition-colors">
+              [Telegram]
+            </a>
+            <a href="https://github.com/TanishAdke" target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-white border-b border-zinc-800 hover:border-white pb-0.5 transition-colors">
+              [GitHub]
+            </a>
+            <a href="mailto:tanishadke@gmail.com" className="text-zinc-400 hover:text-white border-b border-zinc-800 hover:border-white pb-0.5 transition-colors">
+              [Email]
+            </a>
+            <a href="https://github.com/TanishAdke/Certificates" target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-white border-b border-zinc-800 hover:border-white pb-0.5 transition-colors">
+              [Certificates]
+            </a>
+          </div>
+        </motion.div>
+
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}>
           {CODE_PROJECTS.map((project, index) => (
             <motion.div key={project.id} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.6 + (index * 0.1) }}>
