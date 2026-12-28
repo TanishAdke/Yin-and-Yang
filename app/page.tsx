@@ -33,7 +33,7 @@ export default function YinPage() {
   };
 
   return (
-    <main className="relative min-h-screen w-full bg-white text-black overflow-hidden flex items-center justify-center">
+    <main className="relative min-h-screen w-full bg-white text-black overflow-hidden flex items-center justify-center pb-24 md:pb-0">
       
       <BackgroundEffects intensity="high" showLines={true} />
 

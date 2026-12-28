@@ -37,7 +37,7 @@ export default function YangPage() {
   };
 
   return (
-    <main className="relative min-h-screen w-full bg-black text-white overflow-hidden flex items-center justify-center">
+    <main className="relative min-h-screen w-full bg-black text-white overflow-hidden flex items-center justify-center pb-24 md:pb-0">
       
       <motion.div 
         initial={{ opacity: 0 }} 
