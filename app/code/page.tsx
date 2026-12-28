@@ -98,12 +98,20 @@ export default function CodePage() {
     router.prefetch("/fullstack");
   }, [router]);
 
-  const handleReturn = () => {
+  const handleReturn = React.useCallback(() => {
     if (isExiting) return;
     playClick();
     setIsExiting(true);
     setTimeout(() => router.push("/fullstack"), 650);
-  };
+  }, [isExiting, playClick, router]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") handleReturn();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [handleReturn]);
 
   return (
     <main className="relative min-h-screen w-full bg-black text-white overflow-x-hidden font-sans">
@@ -121,12 +129,13 @@ export default function CodePage() {
         )}
       </AnimatePresence>
 
-      <div className="w-full p-8 md:p-12 flex justify-between items-start z-50 relative">
+      <div className="w-full p-5 sm:p-8 md:p-12 flex justify-between items-start z-50 relative">
         <div className="flex flex-col">
-          <motion.h1 initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="text-4xl font-black uppercase tracking-tighter text-white">Programming</motion.h1>
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 0.4 }} transition={{ delay: 0.2 }} className="flex items-center gap-4 mt-2 font-mono">
-            <span className="text-[10px] tracking-[0.4em] uppercase text-green-500">System.Ready</span>
+          <motion.h1 initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="text-3xl sm:text-4xl font-black uppercase tracking-tighter text-white">Programming</motion.h1>
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 0.4 }} transition={{ delay: 0.2 }} className="flex items-center gap-3 mt-2 font-mono">
+            <span className="text-[10px] tracking-[0.35em] uppercase text-green-500">System.Ready</span>
             <motion.div animate={{ opacity: [1, 0, 1] }} transition={{ duration: 1, repeat: Infinity, ease: "linear" }} className="w-2 h-4 bg-green-500" />
+            <span className="hidden sm:inline text-[9px] tracking-[0.2em] uppercase text-zinc-500">· Esc to return</span>
           </motion.div>
         </div>
         <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} className="pointer-events-auto z-50 relative">
@@ -134,7 +143,7 @@ export default function CodePage() {
         </motion.div>
       </div>
 
-      <div className="relative z-20 w-full max-w-4xl mx-auto px-8 pb-24 mt-10">
+      <div className="relative z-20 w-full max-w-4xl mx-auto px-5 sm:px-8 pb-28 mt-6 sm:mt-10">
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}

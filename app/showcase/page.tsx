@@ -146,12 +146,20 @@ export default function ShowcasePage() {
     };
   }, []);
 
-  const handleReturn = () => {
+  const handleReturn = React.useCallback(() => {
     if (isExiting) return;
     playClick();
     setIsExiting(true);
     setTimeout(() => router.push("/fullstack"), 650);
-  };
+  }, [isExiting, playClick, router]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") handleReturn();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [handleReturn]);
 
   return (
     <main className="relative h-screen w-full bg-white text-black overflow-hidden font-sans">
@@ -183,13 +191,19 @@ export default function ShowcasePage() {
         </motion.h1>
         <motion.div
           initial={{ opacity: 0 }}
-          animate={{ opacity: 0.6 }}
+          animate={{ opacity: 0.65 }}
           transition={{ duration: 1, delay: 0.4 }}
-          className="flex items-center gap-4 mt-1 text-white"
+          className="flex items-center gap-3 mt-1 text-white"
         >
           <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="text-[10px] font-black tracking-[0.4em] uppercase">
+          <span className="text-[10px] font-black tracking-[0.35em] uppercase">
             UI // Showcase
+          </span>
+          <span className="hidden sm:inline font-mono text-[9px] tracking-[0.2em] uppercase text-white/50">
+            · Scroll / Esc
+          </span>
+          <span className="sm:hidden font-mono text-[9px] tracking-[0.2em] uppercase text-white/50">
+            · Swipe →
           </span>
         </motion.div>
       </div>
@@ -209,12 +223,12 @@ export default function ShowcasePage() {
 
       <div
         ref={scrollRef}
-        className="relative z-20 w-full h-full flex items-center overflow-x-auto no-scrollbar touch-pan-x"
+        className="relative z-20 w-full h-full flex items-center overflow-x-auto no-scrollbar touch-pan-x snap-x snap-mandatory md:snap-none"
       >
         <div className="absolute top-1/2 left-0 w-[500vw] h-[1px] bg-black/10 -translate-y-1/2 pointer-events-none" />
 
-        <div className="flex flex-row items-center h-full gap-16 md:gap-24 w-max">
-          <div className="w-[30vw] md:w-[40vw] shrink-0" />
+        <div className="flex flex-row items-center h-full gap-10 sm:gap-16 md:gap-24 w-max">
+          <div className="w-[8vw] md:w-[32vw] shrink-0" />
 
           {SHOWCASE_ITEMS.map((item, idx) => (
             <motion.div
@@ -226,7 +240,7 @@ export default function ShowcasePage() {
                 delay: 0.15 + idx * 0.08,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="shrink-0"
+              className="shrink-0 snap-center md:snap-align-none"
             >
               <ShowcaseCard {...item} priority={idx === 0} eager={idx < 2} />
             </motion.div>
@@ -239,7 +253,7 @@ export default function ShowcasePage() {
             </span>
           </div>
 
-          <div className="w-[30vw] md:w-[40vw] shrink-0" />
+          <div className="w-[10vw] md:w-[32vw] shrink-0" />
         </div>
       </div>
     </main>

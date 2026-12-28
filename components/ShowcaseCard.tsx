@@ -85,13 +85,13 @@ export default function ShowcaseCard({
               loading={priority || eager ? "eager" : "lazy"}
               className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/15 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/15 opacity-90 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
             {metric && (
               <span className="relative z-10 self-start m-3 px-2 py-0.5 bg-black/75 backdrop-blur-sm border border-white/15 text-[9px] font-mono uppercase tracking-[0.15em] text-zinc-100">
                 {metric}
               </span>
             )}
-            <div className="relative z-10 p-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-wrap gap-1.5 mt-auto">
+            <div className="relative z-10 p-3 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300 flex flex-wrap gap-1.5 mt-auto">
               {stack.map((tech) => (
                 <span
                   key={tech}
@@ -144,7 +144,7 @@ export default function ShowcaseCard({
         )}
 
         {href && !isCompare && (
-          <span className="absolute top-3 right-3 z-20 px-2.5 py-1 bg-white text-black font-mono text-[9px] font-bold uppercase tracking-widest pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+          <span className="absolute top-3 right-3 z-20 px-2.5 py-1 bg-white text-black font-mono text-[9px] font-bold uppercase tracking-widest pointer-events-none opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-200">
             {linkLabel} ↗
           </span>
         )}
