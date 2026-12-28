@@ -4,6 +4,7 @@ import "./globals.css";
 
 import CursorTrail from "@/components/CursorTrail";
 import MotionProvider from "@/components/MotionProvider";
+import PortfolioDock from "@/components/PortfolioDock";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -35,6 +36,7 @@ export default function RootLayout({
         <MotionProvider>
           <CursorTrail />
           {children}
+          <PortfolioDock />
         </MotionProvider>
       </body>
     </html>
