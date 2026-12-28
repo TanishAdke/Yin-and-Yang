@@ -24,3 +24,112 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes ambient-orb-1 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(80px, -70px, 0) scale(1.12);
+  }
+  66% {
+    transform: translate3d(-45px, 60px, 0) scale(0.94);
+  }
+}
+
+@keyframes ambient-orb-2 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(-90px, 75px, 0) scale(1.15);
+  }
+  66% {
+    transform: translate3d(55px, -55px, 0) scale(0.92);
+  }
+}
+
+@keyframes ambient-drift-cw {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(120px, -110px, 0) rotate(180deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(360deg);
+  }
+}
+
+@keyframes ambient-drift-ccw {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(360deg);
+  }
+  50% {
+    transform: translate3d(-110px, 95px, 0) rotate(180deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+@keyframes line-pulse-v {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.22);
+  }
+}
+
+@keyframes line-pulse-h {
+  0%, 100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(1.28);
+  }
+}
+
+.ambient-orb-1,
+.ambient-orb-2,
+.ambient-drift-cw,
+.ambient-drift-ccw,
+.ambient-line-v,
+.ambient-line-h {
+  contain: layout style paint;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ambient-orb-1 {
+    animation: ambient-orb-1 22s ease-in-out infinite;
+    will-change: transform;
+  }
+  .ambient-orb-2 {
+    animation: ambient-orb-2 27s ease-in-out infinite;
+    will-change: transform;
+  }
+  .ambient-drift-cw {
+    animation: ambient-drift-cw 38s linear infinite;
+    will-change: transform;
+  }
+  .ambient-drift-ccw {
+    animation: ambient-drift-ccw 44s linear infinite;
+    will-change: transform;
+  }
+  .ambient-line-v {
+    animation: line-pulse-v var(--dur, 9s) ease-in-out infinite;
+  }
+  .ambient-line-h {
+    animation: line-pulse-h var(--dur, 10s) ease-in-out infinite;
+  }
+}

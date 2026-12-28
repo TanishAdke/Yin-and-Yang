@@ -58,13 +58,18 @@ export default function YinYangButton({ onClick, text, activePage }: YinYangButt
   return (
     <div className="flex flex-col items-center justify-center group relative">
       
-      {/* The Halo turns a violent red during a glitch */}
+      {/* Halo uses radial-gradient instead of runtime blur-2xl filter */}
       <motion.div 
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 0.2 }}
-        whileHover={!isGlitching ? { scale: 1.3, opacity: 0.5 } : {}}
-        transition={{ duration: 1.5, ease: "easeOut" }}
-        className={`absolute top-0 w-40 h-40 rounded-full blur-2xl transition-colors duration-300 ${isGlitching ? 'bg-red-600' : 'bg-zinc-500'}`}
+        initial={{ opacity: 0.25 }}
+        animate={{ opacity: isGlitching ? 0.55 : 0.25 }}
+        whileHover={!isGlitching ? { scale: 1.25, opacity: 0.5 } : {}}
+        transition={{ duration: 0.4, ease: "easeOut" }}
+        style={{
+          background: isGlitching
+            ? "radial-gradient(circle, rgba(220,38,38,0.85) 0%, rgba(220,38,38,0) 70%)"
+            : "radial-gradient(circle, rgba(113,113,122,0.75) 0%, rgba(113,113,122,0) 70%)",
+        }}
+        className="absolute -inset-6 rounded-full pointer-events-none"
       />
 
       <motion.div
@@ -80,7 +85,7 @@ export default function YinYangButton({ onClick, text, activePage }: YinYangButt
         transition={{ type: "spring", stiffness: 150, damping: 15 }}
         className="relative z-10 w-40 h-40 rounded-full shadow-2xl cursor-pointer border border-zinc-500/30"
       >
-        <svg viewBox="0 0 100 100" className="w-full h-full drop-shadow-xl rounded-full">
+        <svg viewBox="0 0 100 100" className="w-full h-full rounded-full">
           <circle cx="50" cy="50" r="49.5" fill="none" stroke="#71717a" strokeWidth="0.5" className="opacity-50" />
           
           <g className={`transition-opacity duration-700 ${isYinActive ? "opacity-100" : "opacity-20"}`}>

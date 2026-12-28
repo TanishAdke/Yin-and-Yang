@@ -1,80 +1,97 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
 
-export default function BackgroundEffects({ intensity = "normal", showLines = false }) {
-  // Boosts opacity if intensity is set to "high"
+interface BackgroundEffectsProps {
+  intensity?: "low" | "normal" | "high";
+  showLines?: boolean;
+}
+
+export default function BackgroundEffects({
+  intensity = "normal",
+  showLines = false,
+}: BackgroundEffectsProps) {
   const isHigh = intensity === "high";
+  const orbAlpha = isHigh ? 0.14 : intensity === "low" ? 0.06 : 0.09;
+  const lineOpacity = isHigh ? "opacity-25" : "opacity-15";
 
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-      
-      {/* --- NEW: Edge Lines --- */}
+    <div
+      aria-hidden="true"
+      className="absolute inset-0 overflow-hidden pointer-events-none z-0"
+      style={{ contain: "layout style paint" }}
+    >
+      {/* Lightweight compositor-only edge lines (no CPU SVG x2/y2 layout thrashing) */}
       {showLines && (
-        <svg className={`absolute inset-0 w-full h-full mix-blend-difference ${isHigh ? 'opacity-30' : 'opacity-15'}`}>
-          <g stroke="white" strokeWidth="1.5" strokeLinecap="round">
-            {/* Top Edge Group */}
-            <motion.line x1="20%" y1="0" x2="20%" y2="15%" animate={{ y2: ["15%", "18%", "15%"] }} transition={{ duration: 8, repeat: Infinity }} />
-            <motion.line x1="22%" y1="0" x2="22%" y2="8%" animate={{ y2: ["8%", "10%", "8%"] }} transition={{ duration: 10, repeat: Infinity }} />
-            
-            {/* Bottom Edge Group */}
-            <motion.line x1="80%" y1="100%" x2="80%" y2="80%" animate={{ y2: ["80%", "75%", "80%"] }} transition={{ duration: 9, repeat: Infinity }} />
-            <motion.line x1="78%" y1="100%" x2="78%" y2="90%" animate={{ y2: ["90%", "85%", "90%"] }} transition={{ duration: 11, repeat: Infinity }} />
+        <div className={`absolute inset-0 ${lineOpacity}`}>
+          {/* Top edge */}
+          <div
+            className="ambient-line-v absolute top-0 left-[20%] w-[1.5px] h-[15vh] bg-zinc-500/70 rounded-full origin-top"
+            style={{ "--dur": "8s" } as React.CSSProperties}
+          />
+          <div
+            className="ambient-line-v absolute top-0 left-[22%] w-[1.5px] h-[8vh] bg-zinc-500/60 rounded-full origin-top"
+            style={{ "--dur": "10s" } as React.CSSProperties}
+          />
 
-            {/* Left Edge Group */}
-            <motion.line x1="0" y1="40%" x2="10%" y2="40%" animate={{ x2: ["10%", "15%", "10%"] }} transition={{ duration: 12, repeat: Infinity }} />
-            <motion.line x1="0" y1="42%" x2="5%" y2="42%" animate={{ x2: ["5%", "8%", "5%"] }} transition={{ duration: 7, repeat: Infinity }} />
+          {/* Bottom edge */}
+          <div
+            className="ambient-line-v absolute bottom-0 left-[80%] w-[1.5px] h-[18vh] bg-zinc-500/70 rounded-full origin-bottom"
+            style={{ "--dur": "9s" } as React.CSSProperties}
+          />
+          <div
+            className="ambient-line-v absolute bottom-0 left-[78%] w-[1.5px] h-[10vh] bg-zinc-500/60 rounded-full origin-bottom"
+            style={{ "--dur": "11s" } as React.CSSProperties}
+          />
 
-            {/* Right Edge Group */}
-            <motion.line x1="100%" y1="60%" x2="85%" y2="60%" animate={{ x2: ["85%", "80%", "85%"] }} transition={{ duration: 10, repeat: Infinity }} />
-            <motion.line x1="100%" y1="62%" x2="92%" y2="62%" animate={{ x2: ["92%", "88%", "92%"] }} transition={{ duration: 13, repeat: Infinity }} />
-          </g>
-        </svg>
+          {/* Left edge */}
+          <div
+            className="ambient-line-h absolute top-[40%] left-0 h-[1.5px] w-[10vw] bg-zinc-500/70 rounded-full origin-left"
+            style={{ "--dur": "12s" } as React.CSSProperties}
+          />
+          <div
+            className="ambient-line-h absolute top-[42%] left-0 h-[1.5px] w-[5vw] bg-zinc-500/60 rounded-full origin-left"
+            style={{ "--dur": "7s" } as React.CSSProperties}
+          />
+
+          {/* Right edge */}
+          <div
+            className="ambient-line-h absolute top-[60%] right-0 h-[1.5px] w-[14vw] bg-zinc-500/70 rounded-full origin-right"
+            style={{ "--dur": "10s" } as React.CSSProperties}
+          />
+          <div
+            className="ambient-line-h absolute top-[62%] right-0 h-[1.5px] w-[8vw] bg-zinc-500/60 rounded-full origin-right"
+            style={{ "--dur": "13s" } as React.CSSProperties}
+          />
+        </div>
       )}
 
-      {/* 1. Large Ambient Orb (Top Left) */}
-      <motion.div
-        className={`absolute top-[10%] left-[10%] w-[40vw] h-[40vw] bg-white rounded-full mix-blend-difference blur-[120px] transition-opacity duration-1000 ${isHigh ? 'opacity-40' : 'opacity-20'}`}
-        animate={{
-          x: [0, 100, -50, 0],
-          y: [0, -100, 80, 0],
-          scale: [1, 1.2, 0.9, 1],
+      {/* Radial-gradient ambient orbs (replaces expensive blur-[120px/150px] + mix-blend-difference) */}
+      <div
+        className="ambient-orb-1 absolute top-[4%] left-[4%] w-[46vw] h-[46vw] rounded-full"
+        style={{
+          background: `radial-gradient(circle, rgba(161, 161, 170, ${orbAlpha}) 0%, rgba(161, 161, 170, 0) 68%)`,
         }}
-        transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
       />
 
-      {/* 2. Large Ambient Orb (Bottom Right) */}
-      <motion.div
-        className={`absolute bottom-[10%] right-[10%] w-[50vw] h-[50vw] bg-white rounded-full mix-blend-difference blur-[150px] transition-opacity duration-1000 ${isHigh ? 'opacity-25' : 'opacity-10'}`}
-        animate={{
-          x: [0, -120, 60, 0],
-          y: [0, 100, -80, 0],
-          scale: [1, 1.3, 0.8, 1],
+      <div
+        className="ambient-orb-2 absolute bottom-[2%] right-[2%] w-[52vw] h-[52vw] rounded-full"
+        style={{
+          background: `radial-gradient(circle, rgba(161, 161, 170, ${(orbAlpha * 0.75).toFixed(3)}) 0%, rgba(161, 161, 170, 0) 70%)`,
         }}
-        transition={{ duration: 25, repeat: Infinity, ease: "easeInOut" }}
       />
 
-      {/* 3. Slow Drifting Geometric Box */}
-      <motion.div
-        className={`absolute top-1/2 left-1/3 w-96 h-96 border rounded-3xl mix-blend-difference transition-opacity duration-1000 ${isHigh ? 'border-zinc-500/40' : 'border-zinc-500/20'}`}
-        animate={{
-          rotate: [0, 360],
-          x: [0, 200, -150, 0],
-          y: [0, -200, 150, 0],
-        }}
-        transition={{ duration: 35, repeat: Infinity, ease: "linear" }}
+      {/* Slow drifting geometric shapes (GPU transform only) */}
+      <div
+        className={`ambient-drift-cw absolute top-1/2 left-1/3 w-96 h-96 border rounded-3xl ${
+          isHigh ? "border-zinc-500/25" : "border-zinc-500/15"
+        }`}
       />
 
-       {/* 4. Secondary Drifting Box */}
-       <motion.div
-        className={`absolute bottom-1/4 right-1/3 w-64 h-64 border rounded-full mix-blend-difference transition-opacity duration-1000 ${isHigh ? 'border-zinc-500/30' : 'border-zinc-500/10'}`}
-        animate={{
-          rotate: [360, 0],
-          x: [0, -150, 200, 0],
-          y: [0, 150, -200, 0],
-        }}
-        transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+      <div
+        className={`ambient-drift-ccw absolute bottom-1/4 right-1/3 w-64 h-64 border rounded-full ${
+          isHigh ? "border-zinc-500/20" : "border-zinc-500/10"
+        }`}
       />
     </div>
   );
