@@ -3,17 +3,18 @@
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import YinYangButton from "@/components/YinYangButton";
 import BackgroundEffects from "@/components/BackgroundEffects";
 import MagneticWrapper from "@/components/MagneticWrapper";
 import { useNeonAudio } from "@/app/hooks/useNeonAudio"; // 1. Imported the audio hook
 
 const skills = [
-  { name: "React 19 / Next.js", level: 88 },
-  { name: "TypeScript (TSX)", level: 88 },
-  { name: "Tailwind CSS", level: 86 },
-  { name: "Framer Motion / UI", level: 82 },
-  { name: "Vite / Vitest", level: 75 },
+  { name: "React 19 / Next.js", proof: "Daksha · B2B", level: 90 },
+  { name: "TypeScript (TSX)", proof: "Prod · Strict", level: 88 },
+  { name: "Tailwind CSS", proof: "4+ Shipped", level: 86 },
+  { name: "Framer Motion / UI", proof: "1st Place UI", level: 82 },
+  { name: "Vite / Vitest", proof: "Unit Tested", level: 78 },
 ];
 
 export default function YinPage() {
@@ -81,7 +82,12 @@ export default function YinPage() {
           >
             Tanish Adke
           </motion.h1>
-          <p className="text-xl tracking-[0.3em] uppercase opacity-50 mb-12">B.Tech AI &amp; DS &apos;27 • Frontend &amp; Product</p>
+          <p className="text-sm sm:text-base tracking-[0.22em] uppercase opacity-60 mb-3">
+            B.Tech AI &amp; DS &apos;27 • Frontend &amp; Product
+          </p>
+          <p className="text-xs sm:text-sm text-black/60 mb-8 max-w-md leading-relaxed">
+            AI / Fullstack Engineer building RAG pipelines and crisp web interfaces. Open to remote Junior &amp; Intern roles <span className="font-mono text-black/80">(IST / MSK+2.5)</span>.
+          </p>
           
           <div className="space-y-6">
             {skills.map((skill, i) => (
@@ -89,16 +95,18 @@ export default function YinPage() {
                 key={skill.name} 
                 initial={{ opacity: 0 }} 
                 animate={{ opacity: 1 }} 
-                transition={{ delay: i * 0.1 }}
-                onMouseEnter={playHover} // 3. Attached the hover sound to the skill wrapper
+                transition={{ delay: i * 0.08 }}
+                onMouseEnter={playHover}
               >
                 <MagneticWrapper className="py-2 group cursor-default">
                   
-                  <div className="flex justify-between text-xs font-bold uppercase mb-1 text-black/60 group-hover:text-black transition-colors duration-300">
-                    <span className="group-hover:tracking-[0.2em] transition-all duration-300 ease-out">
+                  <div className="flex justify-between items-baseline text-xs font-bold uppercase mb-1 text-black/60 group-hover:text-black transition-colors duration-300">
+                    <span className="group-hover:tracking-[0.16em] transition-all duration-300 ease-out">
                       {skill.name}
                     </span>
-                    <span>{skill.level}%</span>
+                    <span className="font-mono text-[10px] tracking-[0.14em] text-black/45 group-hover:text-black/80">
+                      {skill.proof}
+                    </span>
                   </div>
                   
                   <div className="h-1 w-full bg-gray-100">
@@ -113,6 +121,23 @@ export default function YinPage() {
                 </MagneticWrapper>
               </motion.div>
             ))}
+          </div>
+
+          <div className="mt-8 flex flex-wrap items-center gap-5 font-mono text-[11px] uppercase tracking-[0.2em]">
+            <Link
+              href="/code"
+              onMouseEnter={playHover}
+              className="text-black border-b border-black pb-0.5 hover:opacity-60 transition-opacity"
+            >
+              Skip to projects →
+            </Link>
+            <Link
+              href="/showcase"
+              onMouseEnter={playHover}
+              className="text-black/50 hover:text-black border-b border-black/20 hover:border-black pb-0.5 transition-colors"
+            >
+              UI Showcase
+            </Link>
           </div>
         </div>
 

@@ -9,11 +9,11 @@ import MagneticWrapper from "@/components/MagneticWrapper"; // <-- Imported Magn
 import { useNeonAudio } from "@/app/hooks/useNeonAudio"; // 1. Import the audio hook
 
 const skills = [
-  { name: "Python / FastAPI", level: 90 },
-  { name: "Hybrid RAG / LLMs", level: 85 },
-  { name: "Qdrant / PostgreSQL", level: 80 },
-  { name: "Docker / CI / Linux", level: 78 },
-  { name: "Rust / C++ / Systems", level: 75 },
+  { name: "Python / FastAPI", proof: "Hybrid RAG · API", level: 92 },
+  { name: "Hybrid RAG / LLMs", proof: "IRJMETS · BM25", level: 88 },
+  { name: "Qdrant / PostgreSQL", proof: "Multi-Tenant", level: 82 },
+  { name: "Docker / CI / Linux", proof: "pytest · Compose", level: 80 },
+  { name: "Rust / C++ / Systems", proof: "99°C → ~81°C", level: 78 },
 ];
 
 export default function YangPage() {
@@ -113,9 +113,9 @@ export default function YangPage() {
               >
                 {/* INVERTED MAGNET: Stretches to pure white on hover */}
                 <MagneticWrapper className="py-2 group cursor-default">
-                  <div className="flex justify-between text-xs font-bold uppercase mb-1 text-white/60 group-hover:text-white transition-colors duration-300">
-                    <span className="group-hover:tracking-[0.2em] transition-all duration-300 ease-out">{skill.name}</span>
-                    <span>{skill.level}%</span>
+                  <div className="flex justify-between items-baseline text-xs font-bold uppercase mb-1 text-white/60 group-hover:text-white transition-colors duration-300">
+                    <span className="group-hover:tracking-[0.16em] transition-all duration-300 ease-out">{skill.name}</span>
+                    <span className="font-mono text-[10px] tracking-[0.14em] text-white/45 group-hover:text-white/80">{skill.proof}</span>
                   </div>
                   <div className="h-1 w-full bg-zinc-900 overflow-hidden">
                     <motion.div 
