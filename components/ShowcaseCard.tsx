@@ -4,6 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { useNeonAudio } from "@/app/hooks/useNeonAudio";
+import BeforeAfterSlider from "@/components/BeforeAfterSlider";
 
 interface ShowcaseCardProps {
   index: string;
@@ -13,6 +14,10 @@ interface ShowcaseCardProps {
   stack: string[];
   metric?: string;
   imageSrc?: string;
+  compareBefore?: string;
+  compareAfter?: string;
+  beforeLabel?: string;
+  afterLabel?: string;
   href?: string;
   linkLabel?: string;
   priority?: boolean;
@@ -27,12 +32,17 @@ export default function ShowcaseCard({
   stack,
   metric,
   imageSrc,
+  compareBefore,
+  compareAfter,
+  beforeLabel = "Before",
+  afterLabel = "After",
   href,
   linkLabel = "Open Project",
   priority = false,
   eager = false,
 }: ShowcaseCardProps) {
   const { playHover, playClick } = useNeonAudio();
+  const isCompare = Boolean(compareBefore && compareAfter);
 
   const inner = (
     <motion.div
@@ -54,9 +64,17 @@ export default function ShowcaseCard({
         </span>
       </div>
 
-      {/* Visual Preview Frame (Pure CSS hover scale/opacity — zero React re-renders) */}
+      {/* Visual Preview Frame (Before/After Slider, Screenshot, or Fallback Card) */}
       <div className="relative w-full aspect-video bg-zinc-950 rounded-lg overflow-hidden border border-zinc-200 group-hover:border-black/30 group-hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
-        {imageSrc ? (
+        {isCompare && compareBefore && compareAfter ? (
+          <BeforeAfterSlider
+            beforeSrc={compareBefore}
+            afterSrc={compareAfter}
+            beforeLabel={beforeLabel}
+            afterLabel={afterLabel}
+            alt={title}
+          />
+        ) : imageSrc ? (
           <>
             <Image
               src={imageSrc}
@@ -125,7 +143,7 @@ export default function ShowcaseCard({
           </div>
         )}
 
-        {href && (
+        {href && !isCompare && (
           <span className="absolute top-3 right-3 z-20 px-2.5 py-1 bg-white text-black font-mono text-[9px] font-bold uppercase tracking-widest pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200">
             {linkLabel} ↗
           </span>
@@ -138,19 +156,28 @@ export default function ShowcaseCard({
         </h3>
 
         {href && (
-          <svg
-            className="w-4 h-4 text-black/25 group-hover:text-black transition-colors duration-300"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={playClick}
+            aria-label={`Open ${title}`}
+            className="text-black/30 hover:text-black transition-colors duration-300 p-1"
           >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-            />
-          </svg>
+            <svg
+              className="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+              />
+            </svg>
+          </a>
         )}
       </div>
 
@@ -160,7 +187,7 @@ export default function ShowcaseCard({
     </motion.div>
   );
 
-  if (href) {
+  if (href && !isCompare) {
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" className="shrink-0">
         {inner}

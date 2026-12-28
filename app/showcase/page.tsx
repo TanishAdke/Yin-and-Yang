@@ -26,9 +26,12 @@ const SHOWCASE_ITEMS = [
     id: 2,
     index: "02 / 06",
     title: "Victus Thermal UI",
-    category: "Solo · Desktop / Rust",
+    category: "Solo · Drag to Compare",
     metric: "99°C → ~81°C",
-    imageSrc: "/showcase/victus-thermal-rs.png",
+    compareBefore: "/showcase/victus-before.jpg",
+    compareAfter: "/showcase/victus-after.jpg",
+    beforeLabel: "Stock · 99°C · 33 FPS",
+    afterLabel: "Rust · 81°C · 60 FPS",
     summary:
       "Real-time AMD SmartShift telemetry and thermostat desktop UI built with egui over direct ADLX/RyzenAdj FFI and Windows CPPC fallback.",
     stack: ["Rust", "egui", "Win32 FFI", "AMD ADLX"],
@@ -204,7 +207,7 @@ export default function ShowcasePage() {
 
       <div
         ref={scrollRef}
-        className="relative z-20 w-full h-full flex items-center overflow-x-hidden no-scrollbar"
+        className="relative z-20 w-full h-full flex items-center overflow-x-auto no-scrollbar touch-pan-x"
       >
         <div className="absolute top-1/2 left-0 w-[500vw] h-[1px] bg-black/10 -translate-y-1/2 pointer-events-none" />
 
