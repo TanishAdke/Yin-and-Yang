@@ -9,11 +9,11 @@ import MagneticWrapper from "@/components/MagneticWrapper";
 import { useNeonAudio } from "@/app/hooks/useNeonAudio"; // 1. Imported the audio hook
 
 const skills = [
-  { name: "Adobe Premiere Pro", level: 70 },
-  { name: "Adobe After Effects", level: 55 },
-  { name: "Photoshop", level: 80 },
-  { name: "Vegas Pro 16", level: 95 },
-  { name: "Color Grading & 3D LUTs", level: 85 },
+  { name: "React 19 / Next.js", level: 88 },
+  { name: "TypeScript (TSX)", level: 88 },
+  { name: "Tailwind CSS", level: 86 },
+  { name: "Framer Motion / UI", level: 82 },
+  { name: "Vite / Vitest", level: 75 },
 ];
 
 export default function YinPage() {
@@ -77,7 +77,7 @@ export default function YinPage() {
           >
             Tanish Adke
           </motion.h1>
-          <p className="text-xl tracking-[0.3em] uppercase opacity-50 mb-12">B.Tech AI &amp; DS &apos;27 • Video Editing</p>
+          <p className="text-xl tracking-[0.3em] uppercase opacity-50 mb-12">B.Tech AI &amp; DS &apos;27 • Frontend &amp; Product</p>
           
           <div className="space-y-6">
             {skills.map((skill, i) => (

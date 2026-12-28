@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Tanish Adke | AI & Fullstack Portfolio",
   description:
-    "B.Tech AI & Data Science '27 — Python, FastAPI, Hybrid RAG, React 19, Next.js, TypeScript, and creative video editing.",
+    "B.Tech AI & Data Science '27 — Frontend & Product Engineering (React 19, Next.js, TypeScript) balanced with AI, Hybrid RAG, FastAPI, and Rust systems.",
 };
 
 export default function RootLayout({

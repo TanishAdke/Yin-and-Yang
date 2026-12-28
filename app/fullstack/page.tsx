@@ -11,41 +11,41 @@ import { useNeonAudio } from "@/app/hooks/useNeonAudio";
 export default function FullStackPage() {
   const router = useRouter();
   
-  const [exitTarget, setExitTarget] = useState<"video" | "code" | "center" | null>(null);
+  const [exitTarget, setExitTarget] = useState<"showcase" | "code" | "center" | null>(null);
   const { playHover, playClick } = useNeonAudio();
 
   const cinematicEase = [0.16, 1, 0.3, 1] as const;
 
-  const handleTransition = (target: "video" | "code" | "center") => {
+  const handleTransition = (target: "showcase" | "code" | "center") => {
     playClick();
     setExitTarget(target);
     
-    const delay = target === "video" ? 1200 : 850;
+    const delay = target === "showcase" ? 1200 : 850;
     
     setTimeout(() => {
-      if (target === "video") router.push("/video"); 
+      if (target === "showcase") router.push("/showcase"); 
       else if (target === "code") router.push("/code");
       else router.push("/"); 
     }, delay);
   };
 
   const skills = {
-    editing: [
-      { name: "Fast-Paced Editing", level: "70%" },
-      { name: "Cinematic Editing", level: "55%" },
-      { name: "Color Grading & LUTs", level: "80%" },
-      { name: "Cinematography", level: "95%" },
+    frontend: [
+      { name: "React 19 / Next.js", level: "88%" },
+      { name: "TypeScript / TSX", level: "88%" },
+      { name: "Tailwind CSS", level: "86%" },
+      { name: "UI/UX & Motion", level: "82%" },
     ],
-    programming: [
+    systems: [
       { name: "Hybrid RAG & LLMs", level: "85%" },
-      { name: "Next.js / TypeScript", level: "88%" },
       { name: "FastAPI / PostgreSQL", level: "82%" },
+      { name: "Docker / CI / Eval", level: "78%" },
       { name: "Rust / C++ Systems", level: "75%" },
     ],
     integration: [
       { name: "AI Product Engineering", level: "90%" },
-      { name: "UI/UX & Motion Design", level: "88%" },
-      { name: "Creative Direction", level: "85%" },
+      { name: "End-to-End Architecture", level: "86%" },
+      { name: "Performance & UX", level: "84%" },
     ]
   };
 
@@ -61,11 +61,11 @@ export default function FullStackPage() {
       </motion.div>
 
       <AnimatePresence>
-        {exitTarget === "video" && (
+        {exitTarget === "showcase" && (
           <motion.div className="fixed inset-0 z-[100] pointer-events-none flex">
             <motion.div initial={{ width: "50vw" }} animate={{ width: "100vw" }} transition={{ duration: 0.8, ease: cinematicEase }} className="h-full bg-white relative z-10" />
-            <motion.div initial={{ left: "50%" }} animate={{ left: "100%" }} transition={{ duration: 0.8, ease: cinematicEase }} className="absolute top-0 bottom-0 w-[2px] bg-red-500 shadow-[0_0_15px_red] z-20">
-              <div className="w-4 h-4 bg-red-500 absolute -top-2 -left-[7px] rotate-45" />
+            <motion.div initial={{ left: "50%" }} animate={{ left: "100%" }} transition={{ duration: 0.8, ease: cinematicEase }} className="absolute top-0 bottom-0 w-[2px] bg-zinc-900 shadow-[0_0_15px_rgba(0,0,0,0.4)] z-20">
+              <div className="w-4 h-4 bg-zinc-900 absolute -top-2 -left-[7px] rotate-45" />
             </motion.div>
             <motion.div initial={{ y: "-100%" }} animate={{ y: 0 }} transition={{ duration: 0.6, ease: "circOut", delay: 0.2 }} className="absolute top-0 left-0 w-full h-[12vh] bg-black z-30" />
             <motion.div initial={{ y: "100%" }} animate={{ y: 0 }} transition={{ duration: 0.6, ease: "circOut", delay: 0.2 }} className="absolute bottom-0 left-0 w-full h-[12vh] bg-black z-30" />
@@ -84,14 +84,14 @@ export default function FullStackPage() {
 
       <div className="relative z-20 w-full h-full flex flex-col md:flex-row pointer-events-none pb-24 pt-16">
         
-        {/* Left Content (Video Editing) */}
+        {/* Left Content (Frontend & Product) */}
         <section className="flex-1 px-8 flex flex-col justify-center items-center md:items-end border-r border-zinc-100/50 pointer-events-auto">
           <div className="w-full max-w-[18rem] xl:max-w-[22rem] flex flex-col items-end text-right">
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 0.3 }} transition={{ duration: 1.2, delay: 0.4 }} className="text-[9px] font-black tracking-[0.6em] uppercase text-black mb-2">Yin</motion.p>
-            <motion.h2 initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 1.2, ease: cinematicEase, delay: 0.2 }} className="text-4xl xl:text-5xl font-black uppercase tracking-tighter text-black mb-6 whitespace-nowrap">Video Editing</motion.h2>
+            <motion.h2 initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 1.2, ease: cinematicEase, delay: 0.2 }} className="text-4xl xl:text-5xl font-black uppercase tracking-tighter text-black mb-6 whitespace-nowrap">Frontend</motion.h2>
             
             <div className="space-y-4 w-full">
-              {skills.editing.map((s, i) => {
+              {skills.frontend.map((s, i) => {
                 // THE CRESCENT CURVE LOGIC (Left Side)
                 // Pushes the middle items further out, and top/bottom items slightly out
                 let targetX = 0;
@@ -116,20 +116,20 @@ export default function FullStackPage() {
               })}
             </div>
 
-            <motion.button onClick={() => handleTransition("video")} onMouseEnter={playHover} whileTap={{ scale: 0.95 }} className="mt-8 px-8 py-3 border border-black text-black text-[10px] font-black uppercase tracking-[0.2em] hover:bg-black hover:text-white transition-colors duration-300">
-              View Edits
+            <motion.button onClick={() => handleTransition("showcase")} onMouseEnter={playHover} whileTap={{ scale: 0.95 }} className="mt-8 px-8 py-3 border border-black text-black text-[10px] font-black uppercase tracking-[0.2em] hover:bg-black hover:text-white transition-colors duration-300">
+              View UI Work
             </motion.button>
           </div>
         </section>
 
-        {/* Right Content (Programming) */}
+        {/* Right Content (AI & Systems) */}
         <section className="flex-1 px-8 flex flex-col justify-center items-center md:items-start pointer-events-auto">
           <div className="w-full max-w-[18rem] xl:max-w-[22rem] flex flex-col items-start text-left">
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 0.3 }} transition={{ duration: 1.2, delay: 0.4 }} className="text-[9px] font-black tracking-[0.6em] uppercase text-white mb-2">Yang</motion.p>
-            <motion.h2 initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 1.2, ease: cinematicEase, delay: 0.2 }} className="text-4xl xl:text-5xl font-black uppercase tracking-tighter text-white mb-6 whitespace-nowrap">Programming</motion.h2>
+            <motion.h2 initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 1.2, ease: cinematicEase, delay: 0.2 }} className="text-4xl xl:text-5xl font-black uppercase tracking-tighter text-white mb-6 whitespace-nowrap">AI &amp; Systems</motion.h2>
             
             <div className="space-y-4 w-full">
-              {skills.programming.map((s, i) => {
+              {skills.systems.map((s, i) => {
                 // THE CRESCENT CURVE LOGIC (Right Side)
                 let targetX = 0;
                 if (i === 1 || i === 2) targetX = 72;
