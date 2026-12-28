@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-// 1. Import the new Cursor Trail component
 import CursorTrail from "@/components/CursorTrail";
+import MotionProvider from "@/components/MotionProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -32,9 +32,10 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        {/* 2. Drop the cursor right here before your page content */}
-        <CursorTrail />
-        {children}
+        <MotionProvider>
+          <CursorTrail />
+          {children}
+        </MotionProvider>
       </body>
     </html>
   );

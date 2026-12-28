@@ -93,39 +93,47 @@ export default function ShowcasePage() {
   const { playClick } = useNeonAudio();
 
   useEffect(() => {
+    router.prefetch("/fullstack");
+  }, [router]);
+
+  useEffect(() => {
     const container = scrollRef.current;
     if (!container) return;
 
     let targetScroll = container.scrollLeft;
-    let animationFrameId: number;
+    let animationFrameId: number | null = null;
 
     const smoothScroll = () => {
-      container.scrollLeft += (targetScroll - container.scrollLeft) * 0.08;
+      container.scrollLeft += (targetScroll - container.scrollLeft) * 0.14;
       if (Math.abs(targetScroll - container.scrollLeft) > 0.5) {
         animationFrameId = requestAnimationFrame(smoothScroll);
+      } else {
+        container.scrollLeft = targetScroll;
+        animationFrameId = null;
       }
     };
 
     const handleWheel = (e: WheelEvent) => {
       e.preventDefault();
-      targetScroll += e.deltaY * 1.5;
+      targetScroll += e.deltaY * 1.4;
       const maxScroll = container.scrollWidth - container.clientWidth;
       targetScroll = Math.max(0, Math.min(targetScroll, maxScroll));
-      cancelAnimationFrame(animationFrameId);
-      animationFrameId = requestAnimationFrame(smoothScroll);
+      if (animationFrameId === null) {
+        animationFrameId = requestAnimationFrame(smoothScroll);
+      }
     };
 
     container.addEventListener("wheel", handleWheel, { passive: false });
     return () => {
       container.removeEventListener("wheel", handleWheel);
-      cancelAnimationFrame(animationFrameId);
+      if (animationFrameId !== null) cancelAnimationFrame(animationFrameId);
     };
   }, []);
 
   const handleReturn = () => {
     playClick();
     setIsExiting(true);
-    setTimeout(() => router.push("/fullstack"), 800);
+    setTimeout(() => router.push("/fullstack"), 420);
   };
 
   return (
@@ -140,7 +148,7 @@ export default function ShowcasePage() {
           <motion.div
             initial={{ width: 0 }}
             animate={{ width: "100vw" }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
             className="fixed inset-0 z-[100] bg-black pointer-events-none"
           />
         )}
@@ -183,14 +191,8 @@ export default function ShowcasePage() {
 
       <div
         ref={scrollRef}
-        className="relative z-20 w-full h-full flex items-center overflow-x-hidden"
-        style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+        className="relative z-20 w-full h-full flex items-center overflow-x-hidden no-scrollbar"
       >
-        <style
-          dangerouslySetInnerHTML={{
-            __html: `::-webkit-scrollbar { display: none; }`,
-          }}
-        />
         <div className="absolute top-1/2 left-0 w-[500vw] h-[1px] bg-black/10 -translate-y-1/2 pointer-events-none" />
 
         <div className="flex flex-row items-center h-full gap-16 md:gap-24 w-max">
@@ -199,16 +201,16 @@ export default function ShowcasePage() {
           {SHOWCASE_ITEMS.map((item, idx) => (
             <motion.div
               key={item.id}
-              initial={{ opacity: 0, x: 50 }}
+              initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{
-                duration: 0.8,
-                delay: 0.4 + idx * 0.1,
+                duration: 0.4,
+                delay: 0.1 + idx * 0.05,
                 ease: "easeOut",
               }}
               className="shrink-0"
             >
-              <ShowcaseCard {...item} />
+              <ShowcaseCard {...item} priority={idx === 0} eager={idx < 2} />
             </motion.div>
           ))}
 

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
 import YinYangButton from "@/components/YinYangButton";
@@ -23,6 +23,10 @@ export default function YinPage() {
   // 2. Initialized the hover sound
   const { playHover } = useNeonAudio();
 
+  useEffect(() => {
+    router.prefetch("/yang");
+  }, [router]);
+
   const handleTransition = () => {
     setIsExiting(true);
   };
@@ -40,7 +44,7 @@ export default function YinPage() {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, ease: "easeInOut" }}
+              transition={{ duration: 0.45, ease: "easeInOut" }}
               className="absolute inset-0 bg-black"
             />
 
@@ -49,7 +53,7 @@ export default function YinPage() {
               <div className="flex justify-center">
                 <motion.div
                   layoutId="yin-yang-transit"
-                  transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                   onLayoutAnimationComplete={() => router.push("/yang")}
                   className="rounded-full p-2"
                 >
@@ -101,7 +105,7 @@ export default function YinPage() {
                     <motion.div 
                       initial={{ width: 0 }}
                       animate={{ width: `${skill.level}%` }}
-                      transition={{ duration: 1.5, ease: "circOut" }}
+                      transition={{ duration: 0.65, ease: "circOut" }}
                       className="h-full bg-zinc-700 group-hover:bg-black transition-colors duration-300" 
                     />
                   </div>

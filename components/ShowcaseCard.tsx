@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { useNeonAudio } from "@/app/hooks/useNeonAudio";
 
@@ -14,6 +15,8 @@ interface ShowcaseCardProps {
   imageSrc?: string;
   href?: string;
   linkLabel?: string;
+  priority?: boolean;
+  eager?: boolean;
 }
 
 export default function ShowcaseCard({
@@ -26,26 +29,21 @@ export default function ShowcaseCard({
   imageSrc,
   href,
   linkLabel = "Open Project",
+  priority = false,
+  eager = false,
 }: ShowcaseCardProps) {
-  const [isHovered, setIsHovered] = useState(false);
   const { playHover, playClick } = useNeonAudio();
 
   const inner = (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      className="relative flex flex-col group cursor-pointer shrink-0 w-[82vw] md:w-[28rem]"
-      onMouseEnter={() => {
-        setIsHovered(true);
-        playHover();
-      }}
-      onMouseLeave={() => setIsHovered(false)}
+      viewport={{ once: true, margin: "-40px" }}
+      className="relative flex flex-col group cursor-pointer shrink-0 w-[82vw] md:w-[28rem] transition-transform duration-300 ease-out hover:-translate-y-2.5"
+      onMouseEnter={playHover}
       onClick={() => {
         if (href) playClick();
       }}
-      whileHover={{ y: -10 }}
-      transition={{ type: "spring", stiffness: 300, damping: 20 }}
     >
       <div className="flex justify-between items-end mb-3 border-b-2 border-black/10 pb-2 transition-colors duration-300 group-hover:border-black">
         <span className="text-[10px] font-black tracking-[0.2em] uppercase text-black/40 group-hover:text-black">
@@ -56,16 +54,18 @@ export default function ShowcaseCard({
         </span>
       </div>
 
-      {/* Visual Preview Frame (Real Screenshot or Fallback Card) */}
-      <div className="relative w-full aspect-video bg-zinc-950 rounded-lg overflow-hidden border border-zinc-200 group-hover:border-black/30 group-hover:shadow-2xl transition-all duration-500 flex flex-col justify-between">
+      {/* Visual Preview Frame (Pure CSS hover scale/opacity — zero React re-renders) */}
+      <div className="relative w-full aspect-video bg-zinc-950 rounded-lg overflow-hidden border border-zinc-200 group-hover:border-black/30 group-hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
         {imageSrc ? (
           <>
-            <motion.img
+            <Image
               src={imageSrc}
               alt={`${title} screenshot`}
-              animate={{ scale: isHovered ? 1.04 : 1 }}
-              transition={{ duration: 0.6, ease: "easeOut" }}
-              className="absolute inset-0 w-full h-full object-cover object-top"
+              fill
+              sizes="(max-width: 768px) 82vw, 28rem"
+              fetchPriority={priority ? "high" : "low"}
+              loading={priority || eager ? "eager" : "lazy"}
+              className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/15 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
             {metric && (
@@ -125,13 +125,11 @@ export default function ShowcaseCard({
           </div>
         )}
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: isHovered && href ? 1 : 0 }}
-          className="absolute top-3 right-3 z-20 px-2.5 py-1 bg-white text-black font-mono text-[9px] font-bold uppercase tracking-widest pointer-events-none"
-        >
-          {linkLabel} ↗
-        </motion.div>
+        {href && (
+          <span className="absolute top-3 right-3 z-20 px-2.5 py-1 bg-white text-black font-mono text-[9px] font-bold uppercase tracking-widest pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+            {linkLabel} ↗
+          </span>
+        )}
       </div>
 
       <div className="mt-4 flex items-center justify-between">

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
 import CodeProject from "@/components/CodeProject";
@@ -108,10 +108,14 @@ export default function CodePage() {
   const [isExiting, setIsExiting] = useState(false);
   const { playClick } = useNeonAudio();
 
+  useEffect(() => {
+    router.prefetch("/fullstack");
+  }, [router]);
+
   const handleReturn = () => {
     playClick();
     setIsExiting(true);
-    setTimeout(() => router.push("/fullstack"), 800);
+    setTimeout(() => router.push("/fullstack"), 420);
   };
 
   return (
@@ -119,7 +123,7 @@ export default function CodePage() {
       <div className="absolute inset-0 z-0 opacity-20 pointer-events-none" style={{ backgroundImage: 'linear-gradient(#333 1px, transparent 1px), linear-gradient(90deg, #333 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
 
       <AnimatePresence>
-        {isExiting && <motion.div initial={{ width: 0 }} animate={{ width: "100vw" }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} className="fixed top-0 right-0 bottom-0 z-[100] bg-white pointer-events-none" />}
+        {isExiting && <motion.div initial={{ width: 0 }} animate={{ width: "100vw" }} transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }} className="fixed top-0 right-0 bottom-0 z-[100] bg-white pointer-events-none" />}
       </AnimatePresence>
 
       <div className="w-full p-8 md:p-12 flex justify-between items-start z-50 relative">
@@ -180,9 +184,9 @@ export default function CodePage() {
           </div>
         </motion.div>
 
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}>
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.15 }}>
           {CODE_PROJECTS.map((project, index) => (
-            <motion.div key={project.id} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.6 + (index * 0.1) }}>
+            <motion.div key={project.id} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.3, delay: 0.15 + (index * 0.035) }}>
               <CodeProject {...project} />
             </motion.div>
           ))}
